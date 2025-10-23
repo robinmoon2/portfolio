@@ -7,6 +7,13 @@
   <link rel="stylesheet" href="style.css" />
   <!-- Icônes Font Awesome -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    });
+  </script>
 </head>
 <body>
   <!-- En‑tête avec avatar, nom et tagline -->
@@ -28,10 +35,16 @@
     <a href="mailto:robinlhyver@gmail.com" class="bubble" aria-label="E‑mail">
         <i class="fas fa-envelope"></i>
     </a>
-    <a href = "https://drive.google.com/file/d/1GDC3w0JMLDM9GAc0FzbbDdEjHIkWa5Mz/view?usp=drive_link" class ="bubble" aria-label = "Télécharger le CV">
+    <a id="cv_button" href="#" class="bubble" aria-label="Voir le CV">
         <i class="fas fa-file-alt"></i>
     </a>
   </section>
+  <div id="cv-modal">
+  <button id="close-btn" aria-label="Fermer">×</button>
+  <div id="viewer-wrap">
+    <canvas id="pdf-canvas"></canvas>
+  </div>
+</div>
 <!-- Grille des projets -->
     <main class="projects">
         <!-- Carte Projet 1 -->
@@ -123,6 +136,37 @@
             <span class="tag">C++</span>
             <span class="tag">Kicad</span>
             <span class="tag">Fusion</span>
+            </div>
+        </div>
+        </article>
+
+        <!-- Carte Projet 4 -->
+        <article class="card">
+        <img
+            src="images/work_in_progress.jpg"
+            alt="Capture d'écran du projet 4"
+            class="card-img"
+        />
+        <div class="card-body">
+            <h3 class="card-title">IOT project</h3>
+            <ul class="details">
+            <li>In development</li>
+            <li>Esp webserver / LoRa</li>
+            <li>Microcontrolers network</li>
+            </ul>
+
+            <div class="buttons">
+            <a
+                href="https://github.com/robinmoon2/IoT-project/tree/main"
+                target="_blank"
+                class="btn"
+                >GitHub</a>
+            </div>
+
+            <div class="tags">
+            <span class="tag">C++</span>
+            <span class="tag">Platformio</span>
+            <span class="tag">LoRa</span>
             </div>
         </div>
         </article>

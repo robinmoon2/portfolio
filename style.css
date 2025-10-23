@@ -165,3 +165,44 @@ body {
   border-radius: 999px;
   font-weight: 600;
 }
+
+/* ---------- MODAL ---------- */
+#cv-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+}
+
+#cv-modal.show {
+  display: block;
+}
+
+#close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+#viewer-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#pdf-canvas {
+  max-width: 90%;
+  max-height: 90%;
+}
