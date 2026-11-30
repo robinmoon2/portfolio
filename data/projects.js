@@ -11,7 +11,7 @@ window.PROJECTS = [
     image: 'images/work_in_progress.jpg',
     tags: ['Kalman Filter', 'Modeling design', 'Control Systems', 'LQR', 'PID', 'Fusion 360'],
     status: 'V1 completed, V2 in progress',
-    github: 'https://github.com/robinmoon2/ball-balancing-robot.git/tree/main',
+    github: 'https://github.com/robinmoon2/ball-balancing-robot',
     featured: true,
     overview: 
     'The goal of this project is to design and control a 3 RRS robot that can balanced a ball using digital image processing with a kalman filter over a plate.The robot is design in Fusion 360, 3D printed and assembled with a Raspberry Pi 4 and a camera. The control loop is implemented in Python using a PID or LQR controller (in progress).', 
@@ -30,7 +30,7 @@ window.PROJECTS = [
     image: 'images/work_in_progress.jpg',
     tags: ['Kinematics', 'Computer Vision', 'Path Planning', 'Manipulation', 'Python'],
     status: 'Finished',
-    github: 'https://github.com/robinmoon2/mechatronics_project.git/tree/aruco_gps',
+    github: 'https://github.com/robinmoon2/mechatronics_project/tree/aruco_gps',
     featured: true,
     overview: 'The goals was to build a mobile robot with an arm manipulator that can navigate and grab objects in a simulated industrial environment.' +
     'The Adeept robot is controlled by a raspberry Pi 4, a camera is placed above that scan the environment and detect the objects with ArUco markers. The robot can then navigate to the object and grab it with the arm manipulator. The control loop is implemented in Python using a PID ',
@@ -109,7 +109,7 @@ window.PROJECTS = [
     image: 'images/adaptable-speed-control.png',
     tags: ['Matlab', 'Simulink', 'Control Systems', 'Simscape', 'System modeling'],
     status: 'Finished',
-    github: 'https://github.com/robinmoon2/Adaptable-Speed-Control-System',
+    github: '', // no public repository
     featured: true,
     overview: 'A simulation of an adaptable speed control system for a vehicle, using MATLAB and Simscape. The system calculates the optimal speed based on front obstacle detection and implements speed limits.',
     highlights: [

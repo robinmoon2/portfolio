@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – Robin L'hyver</title>
+  <meta name="description" content="About Robin L'hyver: mechatronics and robotics engineering student, ESILV × MCI double degree." />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body data-page="about">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <header class="page-head section-head" style="display:block">
+      <h1><span class="idx">OPERATOR / PROFILE</span>About me</h1>
+    </header>
+
+    <div class="about-page">
+      <!-- Left: picture + quick facts -->
+      <aside class="about-side">
+        <figure class="about-portrait" data-reveal>
+          <img src="images/photo_CV.jpg" alt="Robin L'hyver" />
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+        </figure>
+        <dl class="facts" data-reveal style="--d:80ms">
+          <dt>Based in</dt><dd>Paris, France</dd>
+          <dt>Studying</dt><dd>Mechatronics · ESILV × MCI</dd>
+          <dt>Looking for</dt><dd>End-of-studies internship &amp; master thesis</dd>
+          <dt>Available</dt><dd><span class="led led-blink"></span> September 2027</dd>
+          <dt>Languages</dt><dd>French (native) · English B2+</dd>
+        </dl>
+        <div class="about-cta" data-reveal style="--d:140ms">
+          <button class="btn" data-cv><i class="fas fa-file-lines"></i> Resume</button>
+          <a class="btn-ghost" href="mailto:robinlhyver@protonmail.com"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+      </aside>
+
+      <!-- Right: the story. Edit the text freely. -->
+      <article class="about-main">
+        <section data-reveal>
+          <p class="about-lead">I'm an engineering student in a mechatronics double degree (ESILV × MCI).
+            I build robots and the systems around them: mechanics, electronics, embedded software and control.</p>
+          <p>What I enjoy most is taking an idea all the way to a machine that works: modelling the parts in CAD,
+            designing the PCB, writing the firmware, then tuning the control loop until it holds. I want to put
+            these skills to work on innovation and applied-research projects with real impact.</p>
+        </section>
+
+        <section data-reveal>
+          <h2>What I do</h2>
+          <div class="do-grid">
+            <div class="do-item">
+              <span class="do-icon"><i class="fas fa-sliders"></i></span>
+              <h3>Control &amp; robotics</h3>
+              <p>Modelling systems, PID and LQR control, Kalman filters, inverse kinematics, ROS 2.</p>
+            </div>
+            <div class="do-item">
+              <span class="do-icon"><i class="fas fa-microchip"></i></span>
+              <h3>Embedded systems</h3>
+              <p>Microcontrollers (ESP32, STM32), custom PCBs in KiCad, firmware in C/C++.</p>
+            </div>
+            <div class="do-item">
+              <span class="do-icon"><i class="fas fa-cube"></i></span>
+              <h3>Mechanical design</h3>
+              <p>CAD in SOLIDWORKS and Fusion 360, rapid prototyping and 3D printing.</p>
+            </div>
+          </div>
+        </section>
+
+        <section data-reveal>
+          <h2>Experience</h2>
+          <ol class="timeline">
+            <li>
+              <span class="when">Apr – Aug 2026 · Paris</span>
+              <h3>Neode Systems <small>Robotics &amp; software intern</small></h3>
+              <p>Developed an embedded mission orchestrator, designed a multi-service ROS 2 × Docker architecture
+                and built tools to visualise mission data.</p>
+            </li>
+            <li>
+              <span class="when">Mar 2025 – Mar 2026 · ESILV</span>
+              <h3>DeVinci Fablab <small>President</small></h3>
+              <p>Led a board of 15 and a community of 150+ makers, managed relations with the school and teachers,
+                and ran the fabrication and prototyping space.</p>
+            </li>
+            <li>
+              <span class="when">Jun – Aug 2024 · Paris</span>
+              <h3>Kickmaker <small>AI engineering assistant</small></h3>
+              <p>Statistical study of 3D cameras, 3D mesh comparison, and an assembly line built with a cobot.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section data-reveal>
+          <h2>Education</h2>
+          <ol class="timeline">
+            <li>
+              <span class="when">Sept 2026 – Aug 2027</span>
+              <h3>MCI <small>Master of Science in Mechatronics</small></h3>
+              <p>Double degree, mechatronics specialisation.</p>
+            </li>
+            <li>
+              <span class="when">Sept 2022 – 2027</span>
+              <h3>ESILV <small>General engineering degree</small></h3>
+              <p>Final year, Industry &amp; Robotics major.</p>
+            </li>
+            <li>
+              <span class="when">Sept 2024 – Jan 2025 · South Korea</span>
+              <h3>Hanyang University <small>Exchange semester</small></h3>
+              <p>Software and embedded engineering.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section data-reveal>
+          <h2>Outside the lab</h2>
+          <p>I spend a lot of my free time at the Fablab building things just to see if they work: a split
+            keyboard with its own firmware, a self-balancing robot, LoRa sensor networks… Most of them are on
+            <a class="inline-link" href="projects.html">the projects page</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data/projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
   const LINKS = {
     linkedin: 'https://www.linkedin.com/in/robin-lhyver/',
     github: 'https://github.com/robinmoon2',
-    email: 'mailto:robinlhyver@gmail.com',
+    email: 'mailto:robinlhyver@protonmail.com',
   };
 
   // Escape text before putting it into HTML.
@@ -27,7 +27,7 @@
   const projectUrl = p => `project.html?id=${encodeURIComponent(p.slug)}`;
 
   // -------------------------------------------------------------------
-  // 1. Shared layout: header, footer, résumé modal
+  // 1. Shared layout: header, footer, resume modal
   // -------------------------------------------------------------------
   // top-down mobile robot: chassis, two wheels, lidar with a scan ray
   const LOGO_SVG = `
@@ -49,8 +49,8 @@
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         <ul class="nav-links">
           <li><a href="projects.html" data-nav="projects">Projects</a></li>
-          <li><a href="index.html#about" data-nav="about">About</a></li>
-          <li><a href="${CV_URL}" data-cv>Résumé</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a href="${CV_URL}" data-cv>Resume</a></li>
           <li><a href="index.html#contact" data-nav="contact">Contact</a></li>
         </ul>
       </nav>`;
@@ -59,6 +59,8 @@
     const page = document.body.dataset.page;
     if (page === 'projects' || page === 'project') {
       el.querySelector('[data-nav="projects"]').classList.add('active');
+    } else if (page === 'about') {
+      el.querySelector('[data-nav="about"]').classList.add('active');
     }
 
     // Mobile menu
@@ -99,14 +101,14 @@
   }
 
   // -------------------------------------------------------------------
-  // 2. Résumé viewer (PDF.js) – renders every page of CV.pdf
+  // 2. Resume viewer (PDF.js) – renders every page of CV.pdf
   // -------------------------------------------------------------------
   function setupCvModal() {
     const modal = document.createElement('div');
     modal.id = 'cv-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'Résumé');
+    modal.setAttribute('aria-label', 'Resume');
     modal.innerHTML = `
       <div class="cv-toolbar">
         <a href="${CV_URL}" download><i class="fas fa-download"></i> Download</a>
@@ -296,8 +298,17 @@
     const highlights = p.highlights && p.highlights.length
       ? `<ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`
       : '';
-    const gallery = p.gallery && p.gallery.length
-      ? `<div class="gallery">${p.gallery.map(src => `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" />`).join('')}</div>`
+    // Viewer items: the main image first, then the gallery.
+    // A gallery entry can be 'path.png' or { src: 'path.png', caption: 'Text' }.
+    const shots = [{ src: p.image, caption: p.title }].concat(
+      (p.gallery || []).map(g => (typeof g === 'string' ? { src: g, caption: '' } : g)).filter(g => g && g.src)
+    );
+    const gallery = shots.length > 1
+      ? `<div class="gallery">${shots.slice(1).map((g, i) => `
+          <button class="gallery-item" type="button" data-shot="${i + 1}" aria-label="Open image ${i + 2} of ${shots.length} full screen">
+            <img src="${esc(g.src)}" alt="${esc(g.caption || p.title)}" loading="lazy" />
+            <span class="zoom-badge" aria-hidden="true"><i class="fas fa-expand"></i></span>
+          </button>`).join('')}</div>`
       : '';
 
     root.innerHTML = `
@@ -312,8 +323,11 @@
         </div>
       </header>
 
-      <img class="detail-hero" src="${esc(p.image)}" alt="${esc(p.title)}"
-           onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+      <button class="detail-hero" type="button" data-shot="0" aria-label="Open the main image full screen">
+        <img src="${esc(p.image)}" alt="${esc(p.title)}"
+             onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+        <span class="zoom-badge" aria-hidden="true"><i class="fas fa-expand"></i> Full screen</span>
+      </button>
 
       <div class="detail-body">
         <div>
@@ -335,6 +349,107 @@
         ${prev ? `<a class="prev" href="${projectUrl(prev)}"><small>← Previous</small><span>${esc(prev.title)}</span></a>` : ''}
         ${next ? `<a class="next" href="${projectUrl(next)}"><small>Next →</small><span>${esc(next.title)}</span></a>` : ''}
       </nav>`;
+
+    // the main image may have fallen back to the placeholder
+    const heroImg = root.querySelector('.detail-hero img');
+    heroImg.addEventListener('error', () => { shots[0].src = FALLBACK_IMG; }, { once: true });
+
+    const openShot = setupLightbox(shots, p.title);
+    root.addEventListener('click', e => {
+      const btn = e.target.closest('[data-shot]');
+      if (btn) openShot(Number(btn.dataset.shot), btn);
+    });
+  }
+
+  // -------------------------------------------------------------------
+  // 5. Lightbox: full-screen, uncropped image viewer
+  // -------------------------------------------------------------------
+  function setupLightbox(shots, title) {
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Image viewer');
+    box.hidden = true;
+    box.innerHTML = `
+      <div class="lb-top">
+        <span class="lb-count"></span>
+        <div class="lb-actions">
+          <a class="lb-btn lb-open" target="_blank" rel="noopener" aria-label="Open the original image in a new tab"><i class="fas fa-up-right-from-square"></i></a>
+          <button class="lb-btn lb-close" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        </div>
+      </div>
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+      <figure class="lb-stage">
+        <img class="lb-img" alt="" />
+        <figcaption class="lb-caption"></figcaption>
+      </figure>
+      <button class="lb-nav lb-next" type="button" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>`;
+    document.body.appendChild(box);
+
+    const img = box.querySelector('.lb-img');
+    const count = box.querySelector('.lb-count');
+    const caption = box.querySelector('.lb-caption');
+    const openLink = box.querySelector('.lb-open');
+    const many = shots.length > 1;
+    box.querySelectorAll('.lb-nav').forEach(b => { b.hidden = !many; });
+
+    let current = 0, opener = null;
+
+    function show(i) {
+      current = (i + shots.length) % shots.length;
+      const s = shots[current];
+      img.classList.remove('ready');
+      img.onload = () => img.classList.add('ready');
+      img.src = s.src;
+      img.alt = s.caption || title;
+      if (img.complete) img.classList.add('ready');
+      count.textContent = many ? `${current + 1} / ${shots.length}` : '';
+      caption.textContent = s.caption || '';
+      caption.hidden = !s.caption;
+      openLink.href = s.src;
+      // preload the neighbours
+      if (many) [current + 1, current - 1].forEach(k => { new Image().src = shots[(k + shots.length) % shots.length].src; });
+    }
+
+    function open(i, from) {
+      opener = from || null;
+      show(i);
+      box.hidden = false;
+      document.body.classList.add('modal-open');
+      box.querySelector('.lb-close').focus();
+    }
+
+    function close() {
+      box.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (opener) opener.focus();
+    }
+
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+    box.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+    // click on the dark background (not on the image or a control) closes
+    box.addEventListener('click', e => {
+      if (e.target === box || e.target.classList.contains('lb-stage')) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight' && many) show(current + 1);
+      else if (e.key === 'ArrowLeft' && many) show(current - 1);
+    });
+    // swipe left / right on touch screens
+    let startX = null;
+    box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') startX = e.clientX; });
+    box.addEventListener('pointerup', e => {
+      if (startX === null || !many) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+
+    return open;
   }
 
   // -------------------------------------------------------------------
