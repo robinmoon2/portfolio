@@ -1,177 +1,109 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mon Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- Icônes Font Awesome -->
+  <title>Robin L'hyver – Portfolio</title>
+  <meta name="description" content="Robin L'hyver – engineering student building robots, keyboards and embedded systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
-  <!-- PDF.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    window.addEventListener('load', function() {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    });
-  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 </head>
-<body>
-  <!-- En‑tête avec avatar, nom et tagline -->
-  <header class="hero">
-    <img src="images/photo_CV.jpg" alt="Ma photo" class="avatar" />
-    <h1 class="name">Robin L'hyver</h1>
-    <p class="tagline">Engineering student interested by robotics and technologies.</p>
-    <p class="tagline">Invested Maker in Devinci Fablab</p>
-  </header>
+<body data-page="home">
+  <header id="site-header"></header>
 
-  <!-- Bulles sociales -->
-  <section class="social">
-    <a href="https://www.linkedin.com/in/robin-lhyver/" target="_blank" class="bubble" aria-label="LinkedIn">
-        <i class="fab fa-linkedin-in"></i>
-    </a>
-    <a href="https://github.com/robinmoon2" target="_blank" class="bubble" aria-label="GitHub">
-        <i class="fab fa-github"></i>
-    </a>
-    <a href="mailto:robinlhyver@gmail.com" class="bubble" aria-label="E‑mail">
-        <i class="fas fa-envelope"></i>
-    </a>
-    <a id="cv_button" href="#" class="bubble" aria-label="Voir le CV">
-        <i class="fas fa-file-alt"></i>
-    </a>
-  </section>
-  <div id="cv-modal">
-  <button id="close-btn" aria-label="Fermer">×</button>
-  <div id="viewer-wrap">
-    <canvas id="pdf-canvas"></canvas>
-  </div>
-</div>
-<!-- Grille des projets -->
-    <main class="projects">
-        <!-- Carte Projet 1 -->
-        <article class="card">
-        <img
-            src="images/projet_portfolio.png"
-            alt="Capture d’écran du projet 1"
-            class="card-img"
-        />
-        <div class="card-body">
-            <h3 class="card-title">Dev Portfolio</h3>
-            <ul class="details">
-            <li>Portfolio website</li>
-            <li>Personalisable</li>
-            </ul>
-
-            <div class="buttons">
-            <a
-                href="https://github.com/robinmoon2/portfolio"
-                target="_blank"
-                class="btn"
-                >GitHub</a
-            >
-            </div>
-
-            <div class="tags">
-            <span class="tag">HTML</span>
-            <span class="tag">Portfolio</span>
-            <span class="tag">JavaScript</span>
-            </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <h1>Hi, I'm Robin, an engineering student who builds robots.</h1>
+          <p class="lead">Hardware, firmware and prototypes I've designed and built myself.</p>
+          <div class="hero-actions">
+            <a class="btn" href="projects.html">View projects <span class="arrow">→</span></a>
+            <a class="link-btn" href="CV.pdf" download><i class="fas fa-download"></i> Download résumé</a>
+          </div>
         </div>
-        </article>
+      </div>
+    </section>
 
-        <!-- Carte Projet 2 -->
-        <article class="card">
-        <img
-            src="images/work_in_progress.jpg"
-            alt="Capture d’écran du projet 2"
-            class="card-img"
-        />
-        <div class="card-body">
-            <h3 class="card-title">Split Keyboard</h3>
-            <ul class="details">
-            <li>Hardware and pcb</li>
-            <li>Custom keyboard</li>
-            <li>Useful and custom tool</li>
-            </ul>
-
-            <div class="buttons">
-            <a
-                href="https://github.com/robinmoon2/zmk-config-hood"
-                target="_blank"
-                class="btn"
-                >GitHub</a
-            >
-            </div>
-
-            <div class="tags">
-            <span class="tag">ZMK</span>
-            <span class="tag">Ergogen</span>
-            <span class="tag">Kicad</span>
-            </div>
+    <!-- Featured projects -->
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div id="featured-grid" class="grid"></div>
+        <div class="section-head" style="margin:1.75rem 0 0;justify-content:flex-end">
+          <a href="projects.html">See all projects →</a>
         </div>
-        </article>
+      </div>
+    </section>
 
-        <!-- Carte Projet 3 -->
-        <article class="card">
-        <img
-            src="images/work_in_progress.jpg"
-            alt="Capture d’écran du projet 3"
-            class="card-img"
-        />
-        <div class="card-body">
-            <h3 class="card-title">Self balancing Robot</h3>
-            <ul class="details">
-            <li>Basic robot conception</li>
-            <li>PID application</li>
-            </ul>
-
-            <div class="buttons">
-            <a
-                href="https://github.com/robinmoon2/Self-balancing-bot"
-                target="_blank"
-                class="btn"
-                >GitHub</a>
-            </div>
-
-            <div class="tags">
-            <span class="tag">C++</span>
-            <span class="tag">Kicad</span>
-            <span class="tag">Fusion</span>
-            </div>
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head"><h2>About me</h2></div>
+        <div class="about">
+          <img class="about-photo" src="images/photo_CV.jpg" alt="Robin L'hyver" />
+          <div class="about-text">
+            <p>I'm an engineering student passionate about robotics and technology. I like going from an idea to a
+              working prototype: designing the PCB, writing the firmware, modelling and printing the parts.</p>
+            <p>I'm an active maker at the Devinci Fablab, where I build and share projects like custom keyboards,
+              self-balancing robots and networks of connected microcontrollers.</p>
+            <p><button class="link-btn" data-cv><i class="fas fa-file-lines"></i> Read my résumé</button></p>
+          </div>
         </div>
-        </article>
+      </div>
+    </section>
 
-        <!-- Carte Projet 4 -->
-        <article class="card">
-        <img
-            src="images/work_in_progress.jpg"
-            alt="Capture d'écran du projet 4"
-            class="card-img"
-        />
-        <div class="card-body">
-            <h3 class="card-title">IOT project</h3>
-            <ul class="details">
-            <li>In development</li>
-            <li>Esp webserver / LoRa</li>
-            <li>Microcontrolers network</li>
-            </ul>
-
-            <div class="buttons">
-            <a
-                href="https://github.com/robinmoon2/IoT-project/tree/main"
-                target="_blank"
-                class="btn"
-                >GitHub</a>
-            </div>
-
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head"><h2>Skills</h2></div>
+        <div class="skills">
+          <div class="skill-group">
+            <h3><i class="fas fa-microchip"></i> Embedded</h3>
             <div class="tags">
-            <span class="tag">C++</span>
-            <span class="tag">Platformio</span>
-            <span class="tag">LoRa</span>
+              <span class="tag">C / C++</span><span class="tag">PlatformIO</span><span class="tag">ESP32</span>
+              <span class="tag">LoRa</span><span class="tag">ZMK</span><span class="tag">PID control</span>
             </div>
+          </div>
+          <div class="skill-group">
+            <h3><i class="fas fa-pen-ruler"></i> Hardware &amp; CAD</h3>
+            <div class="tags">
+              <span class="tag">KiCad</span><span class="tag">Ergogen</span><span class="tag">Fusion 360</span>
+              <span class="tag">3D printing</span><span class="tag">Soldering</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3><i class="fas fa-code"></i> Software &amp; DevOps</h3>
+            <div class="tags">
+              <span class="tag">HTML / CSS / JS</span><span class="tag">Git</span><span class="tag">Docker</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </div>
         </div>
-        </article>
-    </main>
+      </div>
+    </section>
 
-<script src="script.js"></script>
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head"><h2>Contact</h2></div>
+        <p style="margin-bottom:1.5rem;font-size:1.15rem">Want to talk about a project, an internship or just robots? Reach out.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:robinlhyver@gmail.com"><i class="fas fa-envelope"></i> robinlhyver@gmail.com</a>
+          <a class="contact-link" href="https://www.linkedin.com/in/robin-lhyver/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+          <a class="contact-link" href="https://github.com/robinmoon2" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data/projects.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

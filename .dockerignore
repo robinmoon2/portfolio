@@ -5,3 +5,4 @@ node_modules
 *.md
 venv/
 __pycache__/
+images/example.png
