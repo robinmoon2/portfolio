@@ -103,24 +103,22 @@ window.PROJECTS = [
     gallery: ['images/iot-project/dataflow.png', 'images/iot-project/webserver.png'],
   },
   {
-    slug: 'portfolio',
-    title: 'Dev Portfolio',
-    summary: 'This website: a customisable static portfolio, containerised and deployed with Docker.',
-    image: 'images/projet_portfolio.png',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Docker'],
-    status: 'Live',
-    github: 'https://github.com/robinmoon2/portfolio',
-    featured: false,
-    overview:
-      'A lightweight, framework-free portfolio. Projects are described in a single data file and rendered ' +
-      'into a home page, a project list and one detail page per project.',
+    slug: 'Adaptable-speed-control-system',
+    title: 'Adaptable Speed Control System',
+    summary: 'Simulation of a system that calculate speed of the car and adapt according to front obstacles and limit speed.',
+    image: 'images/adaptable-speed-control.png',
+    tags: ['Matlab', 'Simulink', 'Control Systems', 'Simscape', 'System modeling'],
+    status: 'Finished',
+    github: 'https://github.com/robinmoon2/Adaptable-Speed-Control-System',
+    featured: true,
+    overview: 'A simulation of an adaptable speed control system for a vehicle, using MATLAB and Simscape. The system calculates the optimal speed based on front obstacle detection and implements speed limits.',
     highlights: [
-      'Plain HTML, CSS and JavaScript: no build step',
-      'Résumé viewer built with PDF.js',
-      'Served by nginx in a Docker container',
-      'GitHub Actions pipeline publishing the image to GHCR',
+      'System modeling and simulation in MATLAB and Simscape',
+      'Control system design and tuning for adaptable speed control',
+      'Sensor feedback integration',
     ],
-    learned: 'Static site architecture, containerisation and CI/CD with GitHub Actions.',
+    learned: 'I learned about system modeling, control system design, and simulation techniques in MATLAB and Simscape.',
     gallery: [],
   },
 ];
+
