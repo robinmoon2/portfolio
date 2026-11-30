@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robin L'hyver – Portfolio</title>
-  <meta name="description" content="Robin L'hyver – engineering student interested in robotics and embedded systems." />
+  <title>Robin L'hyver – Robotics &amp; Mechatronics</title>
+  <meta name="description" content="Robin L'hyver – engineering student building robots: control, embedded systems, PCB and mechanical design." />
+  <meta name="theme-color" content="#faf7f2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
@@ -16,87 +17,186 @@
   <header id="site-header"></header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
-          <h1>Hi, I'm Robin, an engineering student who builds robots.</h1>
-          <p class="lead">Hardware, firmware and prototypes I've designed and built myself.</p>
-          <div class="hero-actions">
-            <a class="btn" href="projects.html">View projects <span class="arrow">→</span></a>
-            <a class="link-btn" href="CV.pdf" download><i class="fas fa-download"></i> Download résumé</a>
-          </div>
+    <!-- Hero: the robot explores the page, the text blocks are its obstacles -->
+    <section class="hero" aria-label="Introduction">
+      <canvas id="robot-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-copy">
+        <p class="kicker" data-obstacle><span class="led"></span> Robotics · Mechatronics · Embedded</p>
+        <h1 data-obstacle>Robin<br /><span class="accent">L'hyver</span></h1>
+        <p class="lead" data-obstacle>I design, build and program robots, from the PCB to the control loop.</p>
+        <div class="hero-actions">
+          <a class="btn" href="projects.html" data-obstacle>View projects <span class="arrow">→</span></a>
+          <button class="btn-ghost" data-cv data-obstacle><i class="fas fa-file-lines"></i> Résumé</button>
         </div>
       </div>
+
+      <aside class="hud" data-obstacle aria-hidden="true">
+        <div class="hud-head">
+          <span><span class="led led-tele led-blink"></span> RB-01</span>
+          <span id="hud-mode">BOOT</span>
+        </div>
+        <dl class="hud-body">
+          <dt>POSE</dt><dd id="hud-pose">—</dd>
+          <dt>HEADING</dt><dd id="hud-th">—</dd>
+          <dt class="hide-md">VEL</dt><dd class="hide-md" id="hud-vel">—</dd>
+          <dt>WHEEL L</dt><dd id="hud-wl">—</dd>
+          <dt>WHEEL R</dt><dd id="hud-wr">—</dd>
+          <dt>MOTORS</dt>
+          <dd class="bars">
+            <span class="bar"><i id="hud-bar-l"></i></span>
+            <span class="bar"><i id="hud-bar-r"></i></span>
+          </dd>
+          <dt>HDG ERR</dt><dd id="hud-err">—</dd>
+          <dt>ARUCO</dt><dd class="tele" id="hud-aruco">—</dd>
+          <dt class="hide-md">LORA</dt><dd class="hide-md" id="hud-rssi">—</dd>
+        </dl>
+      </aside>
+
+      <p class="hero-hint" aria-hidden="true">
+        <span class="hint-mouse"><b>MOVE</b> → FOLLOW &nbsp;·&nbsp; <b>CLICK</b> → SET GOAL</span>
+        <span class="hint-touch"><b>TAP</b> → SET A GOAL FOR THE ROBOT</span>
+      </p>
     </section>
-    
-    <!-- Featured projects -->
-    <section class="section" style="padding-top:1rem">
+
+    <!-- Featured builds as PCB modules -->
+    <section class="section">
       <div class="container">
-        <div id="featured-grid" class="grid"></div>
-        <div class="section-head" style="margin:1.75rem 0 0;justify-content:flex-end">
-          <a href="projects.html">See all projects →</a>
+        <div class="section-head" data-reveal>
+          <h2><span class="idx">01 / BUILDS</span>Featured projects</h2>
+          <a href="projects.html">All projects →</a>
+        </div>
+        <div class="board">
+          <div id="featured-grid" class="grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head"><h2>About me</h2></div>
-        <div class="about">
-          <img class="about-photo" src="images/photo_CV.jpg" alt="Robin L'hyver" />
-          <div class="about-text">
-            <p>I'm an engineering student passionate about robotics and technology. I like going from an idea to a
-              working prototype: designing the PCB, writing the firmware, modelling and printing the parts.</p>
-            <p>I'm an active maker at the Devinci Fablab, where I build and share projects like custom keyboards,
-              self-balancing robots and networks of connected microcontrollers.</p>
-            <p><button class="link-btn" data-cv><i class="fas fa-file-lines"></i> Read my résumé</button></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Skills -->
+    <!-- Skills as component datasheets -->
     <section class="section" id="skills">
       <div class="container">
-        <div class="section-head"><h2>Skills</h2></div>
-        <div class="skills">
-          <div class="skill-group">
-            <h3><i class="fas fa-microchip"></i> Embedded</h3>
-            <div class="tags">
-              <span class="tag">C / C++</span><span class="tag">PlatformIO</span><span class="tag">ESP32</span>
-              <span class="tag">LoRa</span><span class="tag">ZMK</span><span class="tag">PID control</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <h3><i class="fas fa-pen-ruler"></i> Hardware &amp; CAD</h3>
-            <div class="tags">
-              <span class="tag">KiCad</span><span class="tag">Ergogen</span><span class="tag">Fusion 360</span>
-              <span class="tag">3D printing</span><span class="tag">Soldering</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <h3><i class="fas fa-code"></i> Software &amp; DevOps</h3>
-            <div class="tags">
-              <span class="tag">HTML / CSS / JS</span><span class="tag">Git</span><span class="tag">Docker</span>
-              <span class="tag">GitHub Actions</span>
-            </div>
-          </div>
+        <div class="section-head" data-reveal>
+          <h2><span class="idx">02 / STACK</span>Skills</h2>
         </div>
+        <div class="skills">
+          <!-- Mechatronics split: body (mechanics) · nervous system (electronics) · brain (robotics & software). Max 5 skills each. -->
+          <article class="skill" data-reveal style="--d:0ms">
+            <header class="skill-head">
+              <span class="skill-icon"><i class="fas fa-gears"></i></span>
+              <span class="skill-ref">SKL-01</span>
+            </header>
+            <h3>Mechanical design</h3>
+            <p class="skill-sub">The body: parts modelled in CAD, then printed and assembled.</p>
+            <div class="tags">
+              <span class="tag">Fusion 360</span>
+              <span class="tag">SOLIDWORKS</span>
+              <span class="tag">3D printing</span>
+              <span class="tag">Kinematics</span>
+              <span class="tag">Rapid prototyping</span>
+            </div>
+            <span class="skill-pins" aria-hidden="true"></span>
+          </article>
+          <article class="skill" data-reveal style="--d:90ms">
+            <header class="skill-head">
+              <span class="skill-icon"><i class="fas fa-microchip"></i></span>
+              <span class="skill-ref">SKL-02</span>
+            </header>
+            <h3>Electronics &amp; Embedded</h3>
+            <p class="skill-sub">The nervous system: boards, microcontrollers and their firmware.</p>
+            <div class="tags">
+              <span class="tag">C / C++</span>
+              <span class="tag">ESP32</span>
+              <span class="tag">STM32</span>
+              <span class="tag">PCB design (KiCad)</span>
+              <span class="tag">LoRa</span>
+            </div>
+            <span class="skill-pins" aria-hidden="true"></span>
+          </article>
+          <article class="skill" data-reveal style="--d:180ms">
+            <header class="skill-head">
+              <span class="skill-icon"><i class="fas fa-robot"></i></span>
+              <span class="skill-ref">SKL-03</span>
+            </header>
+            <h3>Robotics &amp; Software</h3>
+            <p class="skill-sub">The brain: perception, control and the software around it.</p>
+            <div class="tags">
+              <span class="tag">ROS 2</span>
+              <span class="tag">Feedback control</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Python</span>
+              <span class="tag">Docker</span>
+            </div>
+            <span class="skill-pins" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <!-- Soft skills from the CV (Détermination, Autonomie, Curiosité, Leadership), each with a proof -->
+        <div class="soft-head" data-reveal>
+          <h3>Soft skills</h3>
+          <span>// HUMAN INTERFACE</span>
+        </div>
+        <ul class="soft">
+          <li class="soft-item" data-reveal style="--d:0ms">
+            <span class="soft-icon"><i class="fas fa-bullseye"></i></span>
+            <div>
+              <h4>Determination</h4>
+              <p>Keeps iterating on the ball-balancing robot: mechanical, electronic and software improvements, from PID to LQR.</p>
+            </div>
+          </li>
+          <li class="soft-item" data-reveal style="--d:80ms">
+            <span class="soft-icon"><i class="fas fa-compass"></i></span>
+            <div>
+              <h4>Autonomy</h4>
+              <p>Developed an embedded mission orchestrator during my Neode Systems internship, and runs personal projects end to end.</p>
+            </div>
+          </li>
+          <li class="soft-item" data-reveal style="--d:160ms">
+            <span class="soft-icon"><i class="fas fa-magnifying-glass"></i></span>
+            <div>
+              <h4>Curiosity</h4>
+              <p>Exchange semester in software &amp; embedded engineering at Hanyang University, South Korea; from 3D vision to Kalman filters.</p>
+            </div>
+          </li>
+          <li class="soft-item" data-reveal style="--d:240ms">
+            <span class="soft-icon"><i class="fas fa-people-group"></i></span>
+            <div>
+              <h4>Leadership</h4>
+              <p>President of the DeVinci Fablab: led a board of 15 and a community of 150+ makers.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="section" id="contact">
+    <!-- About + contact -->
+    <section class="section" id="about">
       <div class="container">
-        <div class="section-head"><h2>Contact</h2></div>
-        <p style="margin-bottom:1.5rem;font-size:1.15rem">Want to talk about a project, an internship or just robots? Reach out.</p>
-        <div class="contact-links">
-          <a class="contact-link" href="mailto:robinlhyver@gmail.com"><i class="fas fa-envelope"></i> robinlhyver@gmail.com</a>
-          <a class="contact-link" href="https://www.linkedin.com/in/robin-lhyver/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-          <a class="contact-link" href="https://github.com/robinmoon2" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+        <div class="section-head" data-reveal>
+          <h2><span class="idx">03 / OPERATOR</span>About</h2>
+        </div>
+        <div class="about">
+          <div class="panel" data-reveal>
+            <div class="about-id">
+              <div class="photo-ring"><img src="images/photo_CV.jpg" alt="Robin L'hyver" /></div>
+              <div>
+                <h3>Robin L'hyver</h3>
+                <p>Engineering student · Maker @ Devinci Fablab</p>
+              </div>
+            </div>
+            <p class="about-text">I like taking an idea all the way to a working machine: modelling the parts,
+              designing the PCB, writing the firmware and tuning the control loop until it holds.</p>
+          </div>
+
+          <div class="panel contact-panel" id="contact" data-reveal style="--d:120ms">
+            <p class="contact-title"><span class="led led-blink"></span> OPEN CHANNEL</p>
+            <p class="contact-sub">An internship, a project or just robots? Reach out.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:robinlhyver@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+              <a class="contact-link" href="https://www.linkedin.com/in/robin-lhyver/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+              <a class="contact-link" href="https://github.com/robinmoon2" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+              <button class="contact-link" data-cv><i class="fas fa-file-lines"></i> Résumé</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -106,5 +206,7 @@
 
   <script src="data/projects.js"></script>
   <script src="script.js"></script>
+  <script src="mobile-robot.js"></script>
+  <script src="widgets.js"></script>
 </body>
 </html>

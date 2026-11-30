@@ -5,7 +5,11 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js');
+
   const PROJECTS = window.PROJECTS || [];
+  const FALLBACK_IMG = 'images/work_in_progress.jpg';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CV_URL = 'CV.pdf';
   const SITE_NAME = "Robin L'hyver";
 
@@ -25,12 +29,14 @@
   // -------------------------------------------------------------------
   // 1. Shared layout: header, footer, résumé modal
   // -------------------------------------------------------------------
+  // top-down mobile robot: chassis, two wheels, lidar with a scan ray
   const LOGO_SVG = `
-    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-      <circle cx="20" cy="7" r="4.5"/>
-      <circle cx="8" cy="32" r="4.5"/>
-      <circle cx="32" cy="32" r="4.5"/>
-      <path d="M20 11.5v8.5M20 20l-9 8.5M20 20l9 8.5M12.5 32h15"/>
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+      <rect x="10" y="8" width="20" height="25" rx="5"/>
+      <rect x="4" y="14" width="5" height="13" rx="1.5" fill="currentColor" stroke="none"/>
+      <rect x="31" y="14" width="5" height="13" rx="1.5" fill="currentColor" stroke="none"/>
+      <circle cx="20" cy="21" r="4.5"/>
+      <path d="M20 16.5V4" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2.5"/>
     </svg>`;
 
   function renderHeader() {
@@ -83,7 +89,7 @@
     el.className = 'site-footer';
     el.innerHTML = `
       <div class="container">
-        <span>© ${new Date().getFullYear()} ${esc(SITE_NAME)}</span>
+        <span class="sys"><span class="led led-blink"></span> SYS ONLINE · © ${new Date().getFullYear()} ${esc(SITE_NAME)}</span>
         <div class="footer-social">
           <a href="${LINKS.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -117,7 +123,12 @@
       if (!window.pdfjsLib) throw new Error('PDF.js not loaded');
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf = await window.pdfjsLib.getDocument(CV_URL).promise;
+      // Fetch with cache: 'no-cache' so the browser always checks for a newer CV.pdf
+      // (a cached old copy is never shown after the CV is replaced).
+      const res = await fetch(CV_URL, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`CV.pdf: HTTP ${res.status}`);
+      const data = new Uint8Array(await res.arrayBuffer());
+      const pdf = await window.pdfjsLib.getDocument({ data }).promise;
       const scale = Math.min(2, (window.devicePixelRatio || 1) * 1.5);
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
@@ -169,13 +180,41 @@
   // -------------------------------------------------------------------
   // 3. Project cards
   // -------------------------------------------------------------------
-  function renderCard(p, { showTags = false } = {}) {
+  // Scroll reveal for elements marked [data-reveal]
+  let revealObserver = null;
+  function reveal(root = document) {
+    const items = root.querySelectorAll('[data-reveal]:not(.in)');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('in'));
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+    }
+    items.forEach(el => revealObserver.observe(el));
+  }
+
+  const isWip = s => /progress|develop|v2|wip|ongoing/i.test(s || '');
+
+  function renderCard(p, { showTags = false, order = 0 } = {}) {
+    const n = PROJECTS.indexOf(p) + 1;
     const tags = showTags
       ? `<div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
       : '';
     return `
-      <a class="card" href="${projectUrl(p)}">
-        <img class="card-img" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />
+      <a class="card" href="${projectUrl(p)}" data-reveal style="--d:${order * 90}ms">
+        <div class="silk">
+          <span>U${n} · P-${String(n).padStart(2, '0')}</span>
+          <span><span class="led ${isWip(p.status) ? 'led-warn' : ''}"></span>${esc(isWip(p.status) ? 'WIP' : 'DONE')}</span>
+        </div>
+        <div class="card-media">
+          <img class="card-img" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"
+               onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+        </div>
         <div class="card-body">
           <h3 class="card-title">${esc(p.title)}</h3>
           <div class="card-row">
@@ -191,7 +230,8 @@
     const grid = document.getElementById('featured-grid');
     if (!grid) return;
     const featured = PROJECTS.filter(p => p.featured);
-    grid.innerHTML = (featured.length ? featured : PROJECTS).slice(0, 3).map(p => renderCard(p)).join('');
+    grid.innerHTML = (featured.length ? featured : PROJECTS).slice(0, 3).map((p, i) => renderCard(p, { order: i })).join('');
+    reveal(grid);
   }
 
   function renderProjectList() {
@@ -208,7 +248,8 @@
         .map(t => `<button class="filter${t === current ? ' active' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`)
         .join('');
       const list = current === 'All' ? PROJECTS : PROJECTS.filter(p => p.tags.includes(current));
-      grid.innerHTML = list.map(p => renderCard(p, { showTags: true })).join('');
+      grid.innerHTML = list.map((p, i) => renderCard(p, { showTags: true, order: i % 3 })).join('');
+      reveal(grid);
     }
 
     filters.addEventListener('click', e => {
@@ -266,12 +307,13 @@
         <h1>${esc(p.title)}</h1>
         <p class="lead">${esc(p.summary)}</p>
         <div class="detail-meta">
-          ${p.status ? `<span class="status">${esc(p.status)}</span>` : ''}
+          ${p.status ? `<span class="status"><span class="led ${isWip(p.status) ? 'led-warn' : ''}"></span>${esc(p.status)}</span>` : ''}
           <div class="tags">${p.tags.map(t => `<a class="tag" href="projects.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>
         </div>
       </header>
 
-      <img class="detail-hero" src="${esc(p.image)}" alt="${esc(p.title)}" />
+      <img class="detail-hero" src="${esc(p.image)}" alt="${esc(p.title)}"
+           onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
 
       <div class="detail-body">
         <div>
@@ -302,4 +344,5 @@
   renderFeatured();
   renderProjectList();
   renderProjectDetail();
+  reveal();
 })();
