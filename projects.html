@@ -7,7 +7,8 @@
   <meta name="description" content="Hardware, firmware and software projects by Robin L'hyver." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#faf7f2" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
@@ -16,18 +17,21 @@
   <header id="site-header"></header>
 
   <main class="container">
-    <header class="page-head">
-      <h1>Projects</h1>
-      <p>Robots, keyboards, connected devices and tools I've designed and built. Click a project to see the details.</p>
+    <header class="page-head section-head" style="display:block">
+      <h1><span class="idx">01 / BUILDS</span>Projects</h1>
+      <p>Robots, control systems and connected devices I've designed and built. Pick a module to open it.</p>
     </header>
 
     <div id="filters" class="filters" aria-label="Filter by technology"></div>
-    <div id="projects-grid" class="grid"></div>
+    <div class="board">
+      <div id="projects-grid" class="grid"></div>
+    </div>
   </main>
 
   <footer id="site-footer"></footer>
 
   <script src="data/projects.js"></script>
   <script src="script.js"></script>
+  <script src="widgets.js"></script>
 </body>
 </html>
