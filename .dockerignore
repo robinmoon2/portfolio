@@ -1,9 +1,8 @@
-node_modules
+# Only src/ and docker/nginx.conf are copied into the image
 .git
+.github
+docs
+*.md
+node_modules
 .DS_Store
 *.log
-*.md
-venv/
-__pycache__/
-images/example.png
-    

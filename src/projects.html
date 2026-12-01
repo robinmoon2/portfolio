@@ -3,24 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project – Robin L'hyver</title>
+  <title>Projects – Robin L'hyver</title>
+  <meta name="description" content="Hardware, firmware and software projects by Robin L'hyver." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <meta name="theme-color" content="#faf7f2" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 </head>
-<body data-page="project">
+<body data-page="projects">
   <header id="site-header"></header>
 
-  <main class="container" id="project-detail"></main>
+  <main class="container">
+    <header class="page-head section-head" style="display:block">
+      <h1><span class="idx">01 / BUILDS</span>Projects</h1>
+      <p>Robots, control systems and connected devices I've designed and built. Pick a module to open it.</p>
+    </header>
+
+    <div id="filters" class="filters" aria-label="Filter by technology"></div>
+    <div class="board">
+      <div id="projects-grid" class="grid"></div>
+    </div>
+  </main>
 
   <footer id="site-footer"></footer>
 
   <script src="data/projects.js"></script>
-  <script src="script.js"></script>
-  <script src="widgets.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/widgets.js"></script>
 </body>
 </html>

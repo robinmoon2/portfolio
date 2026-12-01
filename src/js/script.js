@@ -10,7 +10,7 @@
   const PROJECTS = window.PROJECTS || [];
   const FALLBACK_IMG = 'images/work_in_progress.jpg';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CV_URL = 'CV.pdf';
+  const CV_URL = 'assets/CV.pdf';
   const SITE_NAME = "Robin L'hyver";
 
   const LINKS = {
