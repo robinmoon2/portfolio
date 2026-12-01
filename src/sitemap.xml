@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- List of pages for Google. When you add a project in data/projects.js, add a line here too. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://robinmoon2.github.io/portfolio/</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/projects.html</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/about.html</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/project.html?id=ball-balancing-robot</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/project.html?id=Mobile-robot-industry</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/project.html?id=self-balancing-robot</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/project.html?id=split-keyboard</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/project.html?id=iot-project</loc></url>
+  <url><loc>https://robinmoon2.github.io/portfolio/project.html?id=Adaptable-speed-control-system</loc></url>
+</urlset>

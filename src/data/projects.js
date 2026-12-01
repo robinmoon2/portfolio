@@ -1,6 +1,7 @@
 // =====================================================================
 // Project data, shared by index.html, projects.html and project.html.
 // To add a project: copy one object, give it a unique `slug`, fill the fields.
+// Then add its page to sitemap.xml so Google finds it.
 // Fields marked "TODO" are placeholders to replace with your own text.
 // =====================================================================
 window.PROJECTS = [
@@ -8,7 +9,7 @@ window.PROJECTS = [
     slug: 'ball-balancing-robot',
     title: 'Ball Balancing Robot',
     summary: 'A robot that balances a ball on its head using a PID or LQR control loop.',
-    image: 'images/work_in_progress.jpg',
+    image: 'images/work_in_progress.webp',
     tags: ['Kalman Filter', 'Modeling design', 'Control Systems', 'LQR', 'PID', 'Fusion 360'],
     status: 'V1 completed, V2 in progress',
     github: 'https://github.com/robinmoon2/ball-balancing-robot',
@@ -27,7 +28,7 @@ window.PROJECTS = [
     slug: 'Mobile-robot-industry',
     title: 'Mobile Robot for Industrial Applications',
     summary: 'Course project: A mobile robot with arm manipulator to simulate mobile operations in industrial applications',
-    image: 'images/work_in_progress.jpg',
+    image: 'images/work_in_progress.webp',
     tags: ['Kinematics', 'Computer Vision', 'Path Planning', 'Manipulation', 'Python'],
     status: 'Finished',
     github: 'https://github.com/robinmoon2/mechatronics_project/tree/aruco_gps',
@@ -46,7 +47,7 @@ window.PROJECTS = [
     slug: 'self-balancing-robot',
     title: 'Self-Balancing Robot',
     summary: 'A two-wheeled robot that keeps itself upright using a PID control loop.',
-    image: 'images/work_in_progress.jpg',
+    image: 'images/work_in_progress.webp',
     tags: ['C++', 'KiCad', 'Fusion 360', 'PID', 'Control Systems'],
     status: 'Completed',
     github: 'https://github.com/robinmoon2/Self-balancing-bot',
@@ -68,7 +69,7 @@ window.PROJECTS = [
     slug: 'split-keyboard',
     title: 'Split Keyboard',
     summary: 'A custom split ergonomic keyboard: PCB, case and ZMK firmware designed from scratch.',
-    image: 'images/work_in_progress.jpg',
+    image: 'images/work_in_progress.webp',
     tags: ['ZMK', 'Ergogen', 'KiCad', 'Hardware'],
     status: 'In progress',
     github: 'https://github.com/robinmoon2/zmk-config-hood',
@@ -87,7 +88,7 @@ window.PROJECTS = [
     slug: 'iot-project',
     title: 'IoT Network',
     summary: 'A network of microcontrollers communicating over LoRa, with an ESP web server.',
-    image: 'images/iot-project/heltec.png',
+    image: 'images/iot-project/heltec.webp',
     tags: ['C++', 'PlatformIO', 'LoRa', 'ESP32', 'Real-time Systems'],
     status: 'Finished',
     github: 'https://github.com/robinmoon2/IoT-project/tree/main',
@@ -100,13 +101,13 @@ window.PROJECTS = [
       'Rebuilding C++ sensor library to work with PlatformIO',
     ],
     learned: 'I learned about radio protocols, low-power design, and embedded web servers.',
-    gallery: ['images/iot-project/dataflow.png', 'images/iot-project/webserver.png'],
+    gallery: ['images/iot-project/dataflow.webp', 'images/iot-project/webserver.webp'],
   },
   {
     slug: 'Adaptable-speed-control-system',
     title: 'Adaptable Speed Control System',
     summary: 'Simulation of a system that calculate speed of the car and adapt according to front obstacles and limit speed.',
-    image: 'images/adaptable-speed-control.png',
+    image: 'images/work_in_progress.webp', // TODO: add a real picture
     tags: ['Matlab', 'Simulink', 'Control Systems', 'Simscape', 'System modeling'],
     status: 'Finished',
     github: '', // no public repository

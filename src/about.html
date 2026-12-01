@@ -11,7 +11,20 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <link rel="expect" href="#page-ready" blocking="render" />
+  <script>if (!("onpagereveal" in window)) document.documentElement.classList.add("vt-fallback");</script>
+  <!-- SEO: canonical address, share previews (LinkedIn, WhatsApp...) and icon -->
+  <link rel="canonical" href="https://robinmoon2.github.io/portfolio/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Robin L'hyver" />
+  <meta property="og:title" content="About – Robin L'hyver" />
+  <meta property="og:description" content="About Robin L'hyver: mechatronics and robotics engineering student, ESILV × MCI double degree." />
+  <meta property="og:url" content="https://robinmoon2.github.io/portfolio/about.html" />
+  <meta property="og:image" content="https://robinmoon2.github.io/portfolio/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
 <body data-page="about">
   <header id="site-header"></header>
@@ -25,7 +38,7 @@
       <!-- Left: picture + quick facts -->
       <aside class="about-side">
         <figure class="about-portrait" data-reveal>
-          <img src="images/photo_CV.jpg" alt="Robin L'hyver" />
+          <img src="images/photo_CV.webp" alt="Robin L'hyver" width="1200" height="800" />
           <span class="corner tl" aria-hidden="true"></span>
           <span class="corner tr" aria-hidden="true"></span>
           <span class="corner bl" aria-hidden="true"></span>
@@ -80,7 +93,7 @@
           <ol class="timeline">
             <li>
               <span class="when">Apr – Aug 2026 · Paris</span>
-              <h3>Neode Systems <small>Robotics &amp; software intern</small></h3>
+              <h3><a class="entity" href="https://www.neode-systems.com/en/" target="_blank" rel="noopener">Neode Systems</a> <small>Robotics &amp; software intern</small></h3>
               <p>Built an <strong>embedded mission orchestrator</strong> and a multi-service <strong>ROS 2 × Docker</strong> architecture,
                 plus tools to visualise mission data.</p>
             </li>
@@ -91,7 +104,7 @@
             </li>
             <li>
               <span class="when">Jun – Aug 2024 · Paris</span>
-              <h3><a class="entity" href="https://www.linkedin.com/company/kickmaker" target="_blank" rel="noopener">Kickmaker</a> <small>AI engineering assistant</small></h3>
+              <h3><a class="entity" href="https://kickmaker.io/" target="_blank" rel="noopener">Kickmaker</a> <small>AI engineering assistant</small></h3>
               <p><strong>Statistical study of 3D cameras</strong>, 3D mesh comparison, and an assembly line built with a <strong>cobot</strong>.</p>
             </li>
           </ol>
@@ -120,7 +133,7 @@
 
         <section data-reveal>
           <h2>Outside the lab</h2>
-          <p>Most of my free time goes into building things at the Fablab: a
+          <p>Most of my free time goes into building things at the <a class="entity" href="https://www.esilv.fr/ingenieur/fablab/" target="_blank" rel="noopener">Fablab</a>: a
             <a class="entity" href="project.html?id=split-keyboard">split keyboard</a> with its own firmware, a
             <a class="entity" href="project.html?id=ball-balancing-robot">ball balancing robot</a>,
             <a class="entity" href="project.html?id=iot-project">LoRa sensor networks</a>…
@@ -134,5 +147,6 @@
 
   <script src="data/projects.js"></script>
   <script src="js/script.js"></script>
+  <div id="page-ready" hidden></div>
 </body>
 </html>

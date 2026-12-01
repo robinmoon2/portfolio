@@ -1,0 +1,7 @@
+# Allow every search engine to read the whole site.
+# Note: on robinmoon2.github.io/portfolio/ Google only reads robots.txt at the
+# domain root, so this file only takes effect if the site gets its own domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://robinmoon2.github.io/portfolio/sitemap.xml

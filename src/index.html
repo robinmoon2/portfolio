@@ -4,14 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Robin L'hyver – Robotics &amp; Mechatronics</title>
-  <meta name="description" content="Robin L'hyver – engineering student , passionate maker building robots: control, embedded systems, PCB and mechanical design." />
+  <meta name="description" content="Robin L'hyver – engineering student and passionate maker building robots: control, embedded systems, PCB and mechanical design." />
   <meta name="theme-color" content="#faf7f2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <link rel="expect" href="#page-ready" blocking="render" />
+  <script>if (!("onpagereveal" in window)) document.documentElement.classList.add("vt-fallback");</script>
+  <!-- SEO: canonical address, share previews (LinkedIn, WhatsApp...) and icon -->
+  <link rel="canonical" href="https://robinmoon2.github.io/portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Robin L'hyver" />
+  <meta property="og:title" content="Robin L'hyver – Robotics &amp; Mechatronics" />
+  <meta property="og:description" content="Robin L'hyver – engineering student and passionate maker building robots: control, embedded systems, PCB and mechanical design." />
+  <meta property="og:url" content="https://robinmoon2.github.io/portfolio/" />
+  <meta property="og:image" content="https://robinmoon2.github.io/portfolio/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Robin L'hyver",
+    "url": "https://robinmoon2.github.io/portfolio/",
+    "image": "https://robinmoon2.github.io/portfolio/images/og-image.jpg",
+    "jobTitle": "Mechatronics engineering student",
+    "description": "Engineering student and maker building robots: control, embedded systems, PCB and mechanical design.",
+    "alumniOf": ["ESILV", "MCI | The Entrepreneurial School"],
+    "sameAs": [
+      "https://www.linkedin.com/in/robin-lhyver/",
+      "https://github.com/robinmoon2"
+    ]
+  }
+  </script>
 </head>
 <body data-page="home">
   <header id="site-header"></header>
@@ -69,7 +98,7 @@
         <div class="about me">
           <div class="panel" data-reveal>
             <div class="about-id">
-              <div class="photo-ring"><img src="images/photo_CV.jpg" alt="Robin L'hyver" /></div>
+              <div class="photo-ring"><img src="images/photo_CV.webp" alt="Robin L'hyver" width="1200" height="800" /></div>
               <div>
                 <h3>Robin L'hyver</h3>
                 <p>Engineering student · Maker at the <a class="entity" href="https://www.esilv.fr/ingenieur/fablab/" target="_blank" rel="noopener">DeVinci Fablab</a></p>
@@ -182,7 +211,7 @@
             <span class="soft-icon"><i class="fas fa-compass"></i></span>
             <div>
               <h4>Autonomy</h4>
-              <p>Built an <strong>embedded mission orchestrator</strong> as an intern at Neode Systems; runs personal projects <strong>end to end</strong>.</p>
+              <p>Built an <strong>embedded mission orchestrator</strong> as an intern at <a class="entity" href="https://www.neode-systems.com/en/" target="_blank" rel="noopener">Neode Systems</a>; runs personal projects <strong>end to end</strong>.</p>
             </div>
           </li>
           <li class="soft-item" data-reveal style="--d:160ms">
@@ -210,5 +239,6 @@
   <script src="js/script.js"></script>
   <script src="js/mobile-robot.js"></script>
   <script src="js/widgets.js"></script>
+  <div id="page-ready" hidden></div>
 </body>
 </html>

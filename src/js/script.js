@@ -8,10 +8,12 @@
   document.documentElement.classList.add('js');
 
   const PROJECTS = window.PROJECTS || [];
-  const FALLBACK_IMG = 'images/work_in_progress.jpg';
+  const FALLBACK_IMG = 'images/work_in_progress.webp';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CV_URL = 'assets/CV.pdf';
   const SITE_NAME = "Robin L'hyver";
+  // Public address of the site (keep in sync with the <head> tags and sitemap.xml)
+  const SITE_URL = 'https://robinmoon2.github.io/portfolio/';
 
   const LINKS = {
     linkedin: 'https://www.linkedin.com/in/robin-lhyver/',
@@ -55,12 +57,14 @@
         </ul>
       </nav>`;
 
-    // Active link
+    // Active link. The pill behind it carries a view-transition-name, so when
+    // you change page it slides from the old menu item to the new one.
     const page = document.body.dataset.page;
-    if (page === 'projects' || page === 'project') {
-      el.querySelector('[data-nav="projects"]').classList.add('active');
-    } else if (page === 'about') {
-      el.querySelector('[data-nav="about"]').classList.add('active');
+    const current = page === 'projects' || page === 'project' ? 'projects' : page === 'about' ? 'about' : null;
+    if (current) {
+      const link = el.querySelector(`[data-nav="${current}"]`);
+      link.classList.add('active');
+      link.insertAdjacentHTML('afterbegin', '<span class="nav-pill" aria-hidden="true"></span>');
     }
 
     // Mobile menu
@@ -78,6 +82,23 @@
         toggle.innerHTML = '<i class="fas fa-bars"></i>';
       }
     });
+
+    // Home page: "Contact" is the active link while the contact panel is on screen
+    const contact = document.getElementById('contact');
+    if (contact) {
+      const contactLink = el.querySelector('[data-nav="contact"]');
+      // arriving from another page via index.html#contact: show it straight away
+      if (location.hash === '#contact') {
+        const section = contact.closest('.section') || contact;
+        section.querySelectorAll('[data-reveal]').forEach(r => r.classList.add('in'));
+        contactLink.classList.add('active');
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          contactLink.classList.toggle('active', entry.isIntersecting);
+        }, { rootMargin: '-80px 0px -35% 0px' }).observe(contact);
+      }
+    }
 
     // Border under the header once the page is scrolled
     const onScroll = () => el.classList.toggle('scrolled', window.scrollY > 4);
@@ -101,6 +122,87 @@
   }
 
   // -------------------------------------------------------------------
+  // Anchors: smooth scroll for links within the same page, instant jump on arrival
+  // -------------------------------------------------------------------
+  function setupAnchors() {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const url = new URL(a.href, location.href);
+      const page = path => path.replace(/index\.html$/, '');
+      if (url.origin !== location.origin || page(url.pathname) !== page(location.pathname) || !url.hash) return;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      history.pushState(null, '', url.hash);
+    });
+
+    // Coming from another page (e.g. about.html → index.html#contact): fonts and
+    // JS-rendered content can shift the layout after the browser's first jump,
+    // so re-align once everything is ready, unless the visitor has scrolled meanwhile.
+    if (!location.hash) return;
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) return;
+    let userScrolled = false;
+    const mark = () => { userScrolled = true; };
+    ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, mark, { once: true, passive: true }));
+    const align = () => { if (!userScrolled) target.scrollIntoView({ block: 'start' }); };
+    align();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+    window.addEventListener('load', align, { once: true });
+  }
+
+  // -------------------------------------------------------------------
+  // Page transition fallback (Firefox and other browsers without
+  // cross-document View Transitions). Chrome / Edge / Safari use the CSS
+  // version (see PAGE TRANSITION in style.css) and skip all of this.
+  //   leave: the page content fades out, then the browser navigates
+  //   enter: the content fades in (CSS, class set in <head>) and the
+  //          highlight pill slides from where it was on the previous page
+  // -------------------------------------------------------------------
+  function setupPageFallback() {
+    const root = document.documentElement;
+    if (!root.classList.contains('vt-fallback') || reduceMotion) return;
+    const KEY = 'nav-pill-from';
+
+    // enter: slide the pill from its previous position
+    const pill = document.querySelector('.nav-pill');
+    let from = null;
+    try { from = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (_) { /* private mode */ }
+    if (pill && pill.animate) {
+      const to = pill.getBoundingClientRect();
+      if (from && to.width && from.width) {
+        pill.animate([
+          { transform: `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})` },
+          { transform: 'none' },
+        ], { duration: 500, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'backwards' });
+        pill.style.transformOrigin = 'left center';
+      } else if (to.width) {
+        pill.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 120, easing: 'ease-out', fill: 'backwards' });
+      }
+    }
+
+    // leave: fade out, remember where the pill was, then go
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-cv')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return; // same page
+      e.preventDefault();
+      const p = document.querySelector('.nav-pill');
+      const r = p && p.getBoundingClientRect();
+      try { sessionStorage.setItem(KEY, JSON.stringify(r && r.width ? { left: r.left, width: r.width } : null)); } catch (_) { /* ignore */ }
+      root.classList.add('vt-leaving');
+      setTimeout(() => { location.href = url.href; }, 260);
+    });
+    // coming back with the browser's back button (page restored from cache)
+    window.addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('vt-leaving'); });
+  }
+
+  // -------------------------------------------------------------------
   // 2. Resume viewer (PDF.js) – renders every page of CV.pdf
   // -------------------------------------------------------------------
   function setupCvModal() {
@@ -120,8 +222,27 @@
     const wrap = modal.querySelector('#viewer-wrap');
     let rendered = false;
 
+    // PDF.js (~300 KB) is only downloaded the first time the Resume is opened,
+    // so normal page visits stay light.
+    const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    let pdfJsPromise = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      if (!pdfJsPromise) {
+        pdfJsPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = PDFJS_URL;
+          s.onload = resolve;
+          s.onerror = () => { pdfJsPromise = null; reject(new Error('PDF.js failed to load')); };
+          document.head.appendChild(s);
+        });
+      }
+      return pdfJsPromise;
+    }
+
     async function render() {
       if (rendered) return;
+      await loadPdfJs();
       if (!window.pdfjsLib) throw new Error('PDF.js not loaded');
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -280,6 +401,11 @@
 
     if (index === -1) {
       document.title = `Project not found – ${SITE_NAME}`;
+      // Tell search engines not to index unknown ?id= values
+      const robots = document.createElement('meta');
+      robots.name = 'robots';
+      robots.content = 'noindex';
+      document.head.appendChild(robots);
       root.innerHTML = `
         <div class="empty">
           <h1>Project not found</h1>
@@ -293,6 +419,12 @@
     const prev = PROJECTS[index - 1];
     const next = PROJECTS[index + 1];
     document.title = `${p.title} – ${SITE_NAME}`;
+    // Per-project search snippet and canonical URL (Google runs this JS when indexing)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', p.summary);
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = `${SITE_URL}project.html?id=${encodeURIComponent(p.slug)}`;
+    document.head.appendChild(canonical);
 
     const section = (title, body) => (body ? `<section><h2>${title}</h2>${body}</section>` : '');
     const highlights = p.highlights && p.highlights.length
@@ -454,6 +586,8 @@
 
   // -------------------------------------------------------------------
   renderHeader();
+  setupAnchors();
+  setupPageFallback();
   renderFooter();
   setupCvModal();
   renderFeatured();
