@@ -65,7 +65,7 @@ window.PROJECTS = [
     gallery: [],
   },
   {
-    slug: 'split-keyboard  ',
+    slug: 'split-keyboard',
     title: 'Split Keyboard',
     summary: 'A custom split ergonomic keyboard: PCB, case and ZMK firmware designed from scratch.',
     image: 'images/work_in_progress.jpg',

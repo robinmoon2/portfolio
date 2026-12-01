@@ -91,11 +91,11 @@
     el.className = 'site-footer';
     el.innerHTML = `
       <div class="container">
-        <span class="sys"><span class="led led-blink"></span> SYS ONLINE · © ${new Date().getFullYear()} ${esc(SITE_NAME)}</span>
+        <span class="sys">© ${new Date().getFullYear()} ${esc(SITE_NAME)}</span>
         <div class="footer-social">
-          <a href="${LINKS.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="${LINKS.email}" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+          <a class="social-big" href="${LINKS.linkedin}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a class="social-big" href="${LINKS.github}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+          <a class="social-big" href="${LINKS.email}" target="_blank" rel="noopener"><i class="fas fa-envelope" aria-hidden="true"></i> E-mail</a>
         </div>
       </div>`;
   }

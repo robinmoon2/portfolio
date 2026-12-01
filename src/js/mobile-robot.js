@@ -3,7 +3,6 @@
 //  • occupancy grid built from the page elements marked [data-obstacle]
 //  • A* path planning + line-of-sight smoothing
 //  • pure-pursuit controller, wheel motors with first-order lag
-//  • rotating lidar ray-cast against the page elements → point cloud
 //  • odometry trail, camera FOV, ArUco marker detection
 //  • modes: EXPLORE (idle), FOLLOW (mouse), GOTO (click / tap a goal)
 //  • pauses off-screen, static picture with prefers-reduced-motion
@@ -69,7 +68,7 @@
 
   // ---------- world ----------
   let W = 0, H = 0, dpr = 1, mobile = false;
-  let R = 20, B = 32, VMAX = 230, WMAX = 4.2, LIDAR_RANGE = 300, CAM_RANGE = 170, LD = 46;
+  let R = 20, B = 32, VMAX = 230, WMAX = 4.2, CAM_RANGE = 170, LD = 46;
   const MM_PER_PX = 2.2;
   let CELL = 18, cols = 0, rows = 0, occ = null;
   let obstacles = [];
@@ -87,8 +86,6 @@
   let markerIdx = 0;
   let lastPlan = -1, lastPlanGoal = null;
   const pointer = { x: 0, y: 0, last: -1e9, inside: false };
-  let lidarAng = 0;
-  let points = [];
   let trail = [];
   const detections = new Map();
   let lastAruco = '—';
@@ -186,7 +183,6 @@
     R = mobile ? 15 : 20;
     B = 1.7 * R;
     VMAX = mobile ? 160 : 230;
-    LIDAR_RANGE = mobile ? 200 : 300;
     CAM_RANGE = mobile ? 130 : 170;
     LD = mobile ? 34 : 46;
 
@@ -203,7 +199,7 @@
       const p = nearestFree(robot.x, robot.y);
       robot.x = p.x; robot.y = p.y;
     }
-    path = []; points = []; trail = [];
+    path = []; trail = [];
     if (goal) goal = nearestFree(goal.x, goal.y);
     return true;
   }
@@ -395,7 +391,7 @@
     let v = 0, w = 0;
     headingErr *= 0.9;
     if (mode === 'boot') {
-      w = 2.4; // spin in place while the lidar initialises
+      w = 2.4; // spin in place while the robot initialises
     } else if (path.length > 1) {
       projectOnPath();
       const end = path[path.length - 1];
@@ -466,18 +462,6 @@
     return t < range ? t : null;
   }
 
-  function lidar(dt) {
-    const speed = TAU * 1.5;
-    const from = lidarAng, to = lidarAng + speed * dt;
-    const step = (2 * Math.PI) / 180;
-    for (let a = from; a < to; a += step) {
-      const t = castRay(robot.x, robot.y, a, LIDAR_RANGE);
-      if (t !== null) points.push({ x: robot.x + Math.cos(a) * t, y: robot.y + Math.sin(a) * t, t: clock });
-    }
-    lidarAng = to % TAU;
-    while (points.length && (clock - points[0].t > 2.6 || points.length > 1600)) points.shift();
-  }
-
   function camera() {
     const cx = robot.x + Math.cos(robot.th) * R * 0.8, cy = robot.y + Math.sin(robot.th) * R * 0.8;
     for (const m of markers) {
@@ -503,15 +487,6 @@
     ctx.arcTo(x, y + h, x, y, r);
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
-  }
-
-  function drawPoints() {
-    ctx.fillStyle = COL.tele;
-    for (const p of points) {
-      ctx.globalAlpha = clamp(1 - (clock - p.t) / 2.6, 0, 1) * 0.85;
-      ctx.fillRect(p.x - 1.2, p.y - 1.2, 2.4, 2.4);
-    }
-    ctx.globalAlpha = 1;
   }
 
   function drawMarkers() {
@@ -641,26 +616,9 @@
   }
 
   function drawSensors() {
-    // lidar sweep
+    // camera field of view
     ctx.save();
     ctx.translate(robot.x, robot.y);
-    const g = ctx.createRadialGradient(0, 0, R, 0, 0, LIDAR_RANGE);
-    g.addColorStop(0, alpha(COL.tele, 0.16));
-    g.addColorStop(1, alpha(COL.tele, 0));
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, LIDAR_RANGE, lidarAng - 0.45, lidarAng);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = alpha(COL.tele, 0.55);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(lidarAng) * LIDAR_RANGE, Math.sin(lidarAng) * LIDAR_RANGE);
-    ctx.stroke();
-
-    // camera field of view
     ctx.rotate(robot.th);
     ctx.fillStyle = alpha(COL.ok, 0.07);
     ctx.strokeStyle = alpha(COL.ok, 0.4);
@@ -748,26 +706,10 @@
     ctx.fillStyle = COL.ok;
     ctx.fill();
 
-    // lidar puck
-    ctx.beginPath();
-    ctx.arc(0.02 * r, 0, 0.34 * r, 0, TAU);
-    ctx.fillStyle = COL.dark;
-    ctx.fill();
-    ctx.strokeStyle = COL.steelEdge;
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-    const la = lidarAng - robot.th;
-    ctx.beginPath();
-    ctx.moveTo(0.02 * r, 0);
-    ctx.lineTo(0.02 * r + Math.cos(la) * 0.3 * r, Math.sin(la) * 0.3 * r);
-    ctx.strokeStyle = COL.tele;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
     // status LED
     ctx.beginPath();
     ctx.arc(-0.5 * r, 0.56 * r, 0.07 * r, 0, TAU);
-    ctx.fillStyle = Math.sin(clock * 6) > 0 ? COL.ok : '#16402a';
+    ctx.fillStyle = COL.ok;
     ctx.fill();
 
     ctx.restore();
@@ -776,7 +718,6 @@
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    drawPoints();
     drawMarkers();
     drawTrail();
     drawPath();
@@ -801,7 +742,7 @@
     const thDeg = -robot.th * 180 / Math.PI;
 
     hud.mode.textContent = reduceMotion ? 'STANDBY · STATIC' : {
-      boot: 'INIT · LIDAR',
+      boot: 'INIT',
       explore: 'AUTO · EXPLORE',
       follow: 'FOLLOW · CURSOR',
       goal: goalReachedAt > 0 ? 'GOTO · REACHED' : 'GOTO · GOAL',
@@ -863,7 +804,6 @@
     clock += dt;
     behaviour();
     control(dt);
-    lidar(dt);
     camera();
     if (!trail.length || dist(trail[trail.length - 1], robot) > 5) trail.push({ x: robot.x, y: robot.y, t: clock });
     while (trail.length && clock - trail[0].t > 7) trail.shift();
@@ -887,13 +827,9 @@
   }
   function stop() { running = false; }
 
-  // Still picture for reduced motion: one full lidar scan + a planned path
+  // Still picture for reduced motion: a planned path
   function staticScene() {
     clock = 1;
-    for (let a = 0; a < TAU; a += TAU / 360) {
-      const t = castRay(robot.x, robot.y, a, LIDAR_RANGE);
-      if (t !== null) points.push({ x: robot.x + Math.cos(a) * t, y: robot.y + Math.sin(a) * t, t: clock });
-    }
     if (markers.length) { mode = 'explore'; planTo(markers[0]); }
     camera();
     draw();
@@ -903,7 +839,7 @@
 
   function relayout() {
     if (!layout()) return;
-    if (reduceMotion) { points = []; staticScene(); } else if (!running) draw();
+    if (reduceMotion) staticScene(); else if (!running) draw();
   }
 
   if (!layout()) return;
