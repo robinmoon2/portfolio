@@ -2,7 +2,7 @@
    Portfolio – Robin L'hyver
    Theme: light workshop floor · warm white & sand · green PCB · blue sensors
    Typography: two families only.
-     --font (Space Grotesk) for everything people read: headings, text, nav, buttons, links.
+     --font (IBM Plex Sans) for everything people read: headings, text, nav, buttons, links.
      --mono (JetBrains Mono) for small technical labels only (HUD, tags, indexes, dates).
    ===================================================================== */
 :root {
@@ -34,7 +34,7 @@
   --shadow-hover: 0 2px 4px rgba(60, 45, 30, 0.08), 0 18px 40px rgba(60, 45, 30, 0.14);
   --radius: 10px;
   --max: 1200px;
-  --font: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -754,8 +754,11 @@ strong { font-weight: 600; color: var(--heading); }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.92rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--heading);
 }
 
