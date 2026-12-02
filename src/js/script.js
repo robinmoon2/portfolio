@@ -10,7 +10,9 @@
   const PROJECTS = window.PROJECTS || [];
   const FALLBACK_IMG = 'images/work_in_progress.webp';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CV_URL = 'assets/CV.pdf';
+  // Resume in both languages; the viewer has an EN/FR switch.
+  const CV_FILES = { en: 'assets/CV_english.pdf', fr: 'assets/CV.pdf' };
+  const CV_URL = CV_FILES.en;
   const SITE_NAME = "Robin L'hyver";
   // Public address of the site (keep in sync with the <head> tags and sitemap.xml)
   const SITE_URL = 'https://robinmoon2.github.io/portfolio/';
@@ -203,9 +205,17 @@
   }
 
   // -------------------------------------------------------------------
-  // 2. Resume viewer (PDF.js) – renders every page of CV.pdf
+  // 2. Resume viewer (PDF.js) – renders every page of the resume,
+  //    in English or French (switch in the top-right corner)
   // -------------------------------------------------------------------
   function setupCvModal() {
+    const LANG_KEY = 'cv-lang';
+    let lang = 'en';
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (CV_FILES[saved]) lang = saved;
+    } catch (_) { /* storage blocked: keep English */ }
+
     const modal = document.createElement('div');
     modal.id = 'cv-modal';
     modal.setAttribute('role', 'dialog');
@@ -213,14 +223,30 @@
     modal.setAttribute('aria-label', 'Resume');
     modal.innerHTML = `
       <div class="cv-toolbar">
-        <a href="${CV_URL}" download><i class="fas fa-download"></i> Download</a>
+        <div class="cv-lang" role="radiogroup" aria-label="Resume language">
+          <span class="cv-lang-thumb" aria-hidden="true"></span>
+          <button type="button" role="radio" data-lang="en" aria-label="English">EN</button>
+          <button type="button" role="radio" data-lang="fr" aria-label="Français">FR</button>
+        </div>
+        <a id="cv-download" href="${CV_FILES[lang]}" download><i class="fas fa-download"></i> Download</a>
         <button id="close-btn" aria-label="Close"><i class="fas fa-xmark"></i></button>
       </div>
       <div id="viewer-wrap"></div>`;
     document.body.appendChild(modal);
 
     const wrap = modal.querySelector('#viewer-wrap');
-    let rendered = false;
+    const switcher = modal.querySelector('.cv-lang');
+    const download = modal.querySelector('#cv-download');
+
+    // One container per language, rendered once and kept, so switching back is instant.
+    const pages = {};
+    const renders = {};
+    for (const l of Object.keys(CV_FILES)) {
+      pages[l] = document.createElement('div');
+      pages[l].className = 'cv-pages';
+      pages[l].lang = l;
+      wrap.appendChild(pages[l]);
+    }
 
     // PDF.js (~300 KB) is only downloaded the first time the Resume is opened,
     // so normal page visits stay light.
@@ -240,16 +266,15 @@
       return pdfJsPromise;
     }
 
-    async function render() {
-      if (rendered) return;
+    async function renderPdf(l) {
       await loadPdfJs();
       if (!window.pdfjsLib) throw new Error('PDF.js not loaded');
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      // Fetch with cache: 'no-cache' so the browser always checks for a newer CV.pdf
-      // (a cached old copy is never shown after the CV is replaced).
-      const res = await fetch(CV_URL, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`CV.pdf: HTTP ${res.status}`);
+      // Fetch with cache: 'no-cache' so the browser always checks for a newer PDF
+      // (a cached old copy is never shown after the resume is replaced).
+      const res = await fetch(CV_FILES[l], { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`${CV_FILES[l]}: HTTP ${res.status}`);
       const data = new Uint8Array(await res.arrayBuffer());
       const pdf = await window.pdfjsLib.getDocument({ data }).promise;
       const scale = Math.min(2, (window.devicePixelRatio || 1) * 1.5);
@@ -260,29 +285,76 @@
         canvas.width = vp.width;
         canvas.height = vp.height;
         canvas.style.width = `${vp.width / scale * 1.5}px`;
-        wrap.appendChild(canvas);
+        pages[l].appendChild(canvas);
         await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
       }
-      rendered = true;
     }
 
-    async function open() {
-      modal.classList.add('open');
-      document.body.classList.add('modal-open');
+    // Each language is rendered at most once; a failed render can be retried.
+    function render(l) {
+      if (!renders[l]) {
+        renders[l] = renderPdf(l).catch(err => {
+          delete renders[l];
+          pages[l].replaceChildren();
+          throw err;
+        });
+      }
+      return renders[l];
+    }
+
+    function setLang(l) {
+      lang = l;
+      try { localStorage.setItem(LANG_KEY, l); } catch (_) { /* ignore */ }
+      switcher.dataset.active = l;
+      switcher.querySelectorAll('[data-lang]').forEach(b => {
+        const on = b.dataset.lang === l;
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      for (const k of Object.keys(pages)) pages[k].hidden = k !== l;
+      download.href = CV_FILES[l];
+      wrap.scrollTop = 0;
+    }
+
+    async function show(l) {
+      setLang(l);
       try {
-        await render();
+        await render(l);
       } catch (err) {
         console.error(err);
         // Fallback: open the PDF directly in the browser
-        close();
-        window.open(CV_URL, '_blank');
+        if (lang === l && modal.classList.contains('open')) {
+          close();
+          window.open(CV_FILES[l], '_blank');
+        }
       }
+    }
+
+    function open() {
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+      show(lang);
     }
 
     function close() {
       modal.classList.remove('open');
       document.body.classList.remove('modal-open');
     }
+
+    setLang(lang);
+
+    switcher.addEventListener('click', e => {
+      const b = e.target.closest('[data-lang]');
+      if (b && b.dataset.lang !== lang) show(b.dataset.lang);
+    });
+    // Arrow keys move between the two options, like a radio group.
+    switcher.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const next = lang === 'en' ? 'fr' : 'en';
+      show(next);
+      switcher.querySelector(`[data-lang="${next}"]`).focus();
+    });
 
     document.addEventListener('click', e => {
       const trigger = e.target.closest('[data-cv]');
@@ -293,7 +365,7 @@
     });
     modal.querySelector('#close-btn').addEventListener('click', close);
     modal.addEventListener('click', e => {
-      if (e.target === modal || e.target === wrap) close();
+      if (e.target === modal || e.target === wrap || e.target.classList.contains('cv-pages')) close();
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && modal.classList.contains('open')) close();

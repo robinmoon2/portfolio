@@ -19,7 +19,7 @@ Here is the [demo](https://robinmoon2.github.io/portfolio/)
 │   ├── js/                  # Scripts (script.js, widgets.js, mobile-robot.js)
 │   ├── data/projects.js     # Project content
 │   ├── images/              # Images
-│   └── assets/CV.pdf        # Resume
+│   └── assets/CV.pdf        # Resume (FR) + CV_english.pdf (EN)
 ├── docker/                  # Docker image & compose files
 │   ├── Dockerfile
 │   ├── nginx.conf
