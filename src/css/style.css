@@ -250,22 +250,6 @@ main { flex: 1; }
 .hint-touch { display: none; }
 @media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
 
-/* "DD" (double degree) badge next to the name */
-.dd-badge {
-  display: inline-block;
-  vertical-align: top;
-  margin-left: 0.6rem;
-  font-family: var(--mono);
-  font-size: clamp(0.8rem, 1.6vw, 1.05rem);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  color: #fff;
-  background: var(--tele);
-  border-radius: 6px;
-  padding: 0.4rem 0.55rem;
-  transform: translateY(0.35em);
-}
 .hero-sub {
   margin-top: 1rem;
   font-size: clamp(1rem, 1.5vw, 1.15rem);
