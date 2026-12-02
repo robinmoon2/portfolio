@@ -35,7 +35,7 @@
     </header>
 
     <div class="about-page">
-      <!-- Left: picture + quick facts -->
+      <!-- Left: picture + quick facts (each fact lives here only) -->
       <aside class="about-side">
         <figure class="about-portrait" data-reveal>
           <img src="images/photo_CV.webp" alt="Robin L'hyver" width="1200" height="800" />
@@ -45,10 +45,10 @@
           <span class="corner br" aria-hidden="true"></span>
         </figure>
         <dl class="facts" data-reveal style="--d:80ms">
-          <dt>Based in</dt><dd>Paris, France</dd>
-          <dt>Studying</dt><dd><span>Mechatronics · <a class="entity" href="https://www.esilv.fr/en/" target="_blank" rel="noopener">ESILV</a> × <a class="entity" href="https://www.mci.edu/en/study/master/mechatronics-smart-technologies" target="_blank" rel="noopener">MCI</a></span></dd>
           <dt>Looking for</dt><dd>End-of-studies internship &amp; master thesis</dd>
+          <dt>Fields</dt><dd>Control · Robotics · Mechatronics</dd>
           <dt>Available</dt><dd>September 2027</dd>
+          <dt>Based in</dt><dd>Paris, France</dd>
           <dt>Languages</dt><dd>French (native) · English B2+</dd>
         </dl>
         <div class="about-cta" data-reveal style="--d:140ms">
@@ -57,35 +57,112 @@
         </div>
       </aside>
 
-      <!-- Right: the story. Edit the text freely. -->
+      <!-- Right: who I am, what I can do, then the record. Edit the text freely. -->
       <article class="about-main">
         <section data-reveal>
-          <p class="about-lead">Engineering student in a <strong>mechatronics double degree</strong> (<a class="entity" href="https://www.esilv.fr/en/" target="_blank" rel="noopener">ESILV</a> × <a class="entity" href="https://www.mci.edu/en/study/master/mechatronics-smart-technologies" target="_blank" rel="noopener">MCI</a>), maker at heart.
-            I build <strong>controlled dynamic systems</strong>, from the mathematical model to the machine that runs it.</p>
-          <p>I like taking a system <strong>from equations to hardware</strong>: model the physics, design the mechanics and electronics,
-            write the firmware, then tune the control loop until it holds.</p>
-          <p>I'm drawn to <strong>robotics and aerospace</strong>, where estimation, planning and control meet real constraints.</p>
+          <p class="about-lead">Final-year <strong>mechatronics</strong> engineering student. I design and control
+            <strong>dynamic systems, from the model to the hardware</strong>: model the physics, design the mechanics
+            and electronics, write the firmware, then tune the control loop until it holds.</p>
+          <p>I'm drawn to <strong>robotics and aerospace</strong>, where estimation, planning and control meet real
+            constraints, and want to bring this to complex, innovative projects in applied research.</p>
         </section>
 
+        <!-- Technical skills as component datasheets -->
         <section data-reveal>
-          <h2>What I do</h2>
-          <div class="do-grid">
-            <div class="do-item">
-              <span class="do-icon"><i class="fas fa-sliders"></i></span>
-              <h3>Control &amp; robotics</h3>
-              <p>Modelling systems, PID and LQR control, Kalman filters, inverse kinematics, ROS 2.</p>
-            </div>
-            <div class="do-item">
-              <span class="do-icon"><i class="fas fa-microchip"></i></span>
-              <h3>Embedded systems</h3>
-              <p>Microcontrollers (ESP32, STM32), custom PCBs in KiCad, firmware in C/C++.</p>
-            </div>
-            <div class="do-item">
-              <span class="do-icon"><i class="fas fa-cube"></i></span>
+          <h2>Skills</h2>
+          <div class="skills">
+            <!-- Mechatronics split: body (mechanics) · nervous system (electronics) · brain (robotics & software). Max 5 skills each. -->
+            <article class="skill" data-reveal style="--d:0ms">
+              <header class="skill-head">
+                <span class="skill-icon"><i class="fas fa-gears"></i></span>
+                <span class="skill-ref">SKL-01</span>
+              </header>
               <h3>Mechanical design</h3>
-              <p>CAD in SOLIDWORKS and Fusion 360, rapid prototyping and 3D printing.</p>
-            </div>
+              <p class="skill-sub">The body: parts modelled in CAD, then printed and assembled.</p>
+              <div class="tags">
+                <span class="tag">Fusion 360</span>
+                <span class="tag">SOLIDWORKS</span>
+                <span class="tag">3D printing</span>
+                <span class="tag">Kinematics</span>
+                <span class="tag">Rapid prototyping</span>
+              </div>
+              <span class="skill-pins" aria-hidden="true"></span>
+            </article>
+            <article class="skill" data-reveal style="--d:90ms">
+              <header class="skill-head">
+                <span class="skill-icon"><i class="fas fa-microchip"></i></span>
+                <span class="skill-ref">SKL-02</span>
+              </header>
+              <h3>Electronics &amp; Embedded</h3>
+              <p class="skill-sub">The nervous system: boards, microcontrollers and their firmware.</p>
+              <div class="tags">
+                <span class="tag">C / C++</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">STM32</span>
+                <span class="tag">PCB design (KiCad)</span>
+                <span class="tag">LoRa</span>
+              </div>
+              <span class="skill-pins" aria-hidden="true"></span>
+            </article>
+            <article class="skill" data-reveal style="--d:180ms">
+              <header class="skill-head">
+                <span class="skill-icon"><i class="fas fa-robot"></i></span>
+                <span class="skill-ref">SKL-03</span>
+              </header>
+              <h3>Robotics &amp; Software</h3>
+              <p class="skill-sub">The brain: perception, control and the software around it.</p>
+              <div class="tags">
+                <span class="tag">ROS 2</span>
+                <span class="tag">Feedback control</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">Python</span>
+                <span class="tag">Docker</span>
+              </div>
+              <span class="skill-pins" aria-hidden="true"></span>
+            </article>
           </div>
+        </section>
+
+        <!-- Soft skills, each with a proof not already told in Experience -->
+        <section data-reveal>
+          <h2>Soft skills</h2>
+          <ul class="soft">
+            <li class="soft-item" data-reveal style="--d:0ms">
+              <span class="soft-icon"><i class="fas fa-bullseye"></i></span>
+              <div>
+                <h4>Determination</h4>
+                <p>Keeps iterating on the <a class="entity" href="project.html?id=ball-balancing-robot">ball-balancing robot</a>, <strong>from PID to LQR</strong>.</p>
+              </div>
+            </li>
+            <li class="soft-item" data-reveal style="--d:80ms">
+              <span class="soft-icon"><i class="fas fa-compass"></i></span>
+              <div>
+                <h4>Autonomy</h4>
+                <p>Takes <strong>personal projects end to end</strong>: CAD, PCB, firmware and tuning.</p>
+              </div>
+            </li>
+            <li class="soft-item" data-reveal style="--d:160ms">
+              <span class="soft-icon"><i class="fas fa-magnifying-glass"></i></span>
+              <div>
+                <h4>Curiosity</h4>
+                <p>Learns whatever the project needs, <strong>from 3D vision to Kalman filters</strong>.</p>
+              </div>
+            </li>
+            <li class="soft-item" data-reveal style="--d:240ms">
+              <span class="soft-icon"><i class="fas fa-people-group"></i></span>
+              <div>
+                <h4>Leadership</h4>
+                <p>As <strong>Fablab president</strong>, led a board of 15 and a community of <strong>150+ makers</strong>.</p>
+              </div>
+            </li>
+            <li class="soft-item" data-reveal style="--d:320ms">
+              <span class="soft-icon"><i class="fas fa-handshake"></i></span>
+              <div>
+                <h4>Team spirit</h4>
+                <p>Built a semi-autonomous <strong>multi-robot system</strong> as a team for the <strong>CoHoMa IV</strong> competition, organised by the French Army.</p>
+              </div>
+            </li>
+          </ul>
         </section>
 
         <section data-reveal>
@@ -99,8 +176,8 @@
             </li>
             <li>
               <span class="when">Mar 2025 – Mar 2026 · ESILV</span>
-              <h3><a class="entity" href="https://www.esilv.fr/ingenieur/fablab/" target="_blank" rel="noopener">DeVinci Fablab</a> <small>President</small></h3>
-              <p>Led a <strong>board of 15</strong> and a community of <strong>150+ makers</strong>, and ran the prototyping space.</p>
+              <h3><a class="entity" href="https://devinci-fablab.fr/" target="_blank" rel="noopener">DeVinci Fablab</a> <small>President</small></h3>
+              <p>Ran the school's <strong>prototyping space</strong>: machines, maintenance and relations with schools and faculty.</p>
             </li>
             <li>
               <span class="when">Jun – Aug 2024 · Paris</span>
@@ -114,12 +191,12 @@
           <h2>Education</h2>
           <ol class="timeline">
             <li>
-              <span class="when">Sept 2026 – Aug 2027</span>
+              <span class="when">Sept 2026 – Aug 2027 · Innsbruck, Austria</span>
               <h3><a class="entity" href="https://www.mci.edu/en/study/master/mechatronics-smart-technologies" target="_blank" rel="noopener">MCI</a> <small>Master of Science in Mechatronics</small></h3>
-              <p><strong>Double degree</strong>, Innsbruck, Austria.</p>
+              <p><strong>Double degree</strong> with ESILV.</p>
             </li>
             <li>
-              <span class="when">Sept 2022 – 2027</span>
+              <span class="when">Sept 2022 – 2027 · Paris</span>
               <h3><a class="entity" href="https://www.esilv.fr/en/" target="_blank" rel="noopener">ESILV</a> <small>General engineering degree</small></h3>
               <p>Final year, <strong>Industry &amp; Robotics</strong> major.</p>
             </li>
@@ -133,7 +210,7 @@
 
         <section data-reveal>
           <h2>Outside the lab</h2>
-          <p>Most of my free time goes into building things at the <a class="entity" href="https://www.esilv.fr/ingenieur/fablab/" target="_blank" rel="noopener">Fablab</a>: a
+          <p>Most of my free time goes into building things: a
             <a class="entity" href="project.html?id=split-keyboard">split keyboard</a> with its own firmware, a
             <a class="entity" href="project.html?id=ball-balancing-robot">ball balancing robot</a>,
             <a class="entity" href="project.html?id=iot-project">LoRa sensor networks</a>…

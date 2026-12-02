@@ -1,6 +1,7 @@
 // =====================================================================
 // Portfolio – shared script for every page.
-// Project content lives in data/projects.js (window.PROJECTS).
+// Project content lives in data/projects.js (window.PROJECTS),
+// the skills catalogue in data/skills.js (window.SKILL_CATEGORIES).
 // =====================================================================
 (function () {
   'use strict';
@@ -29,6 +30,26 @@
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const projectUrl = p => `project.html?id=${encodeURIComponent(p.slug)}`;
+
+  // Skills catalogue: a project tag must be one of these skills.
+  // On pages that load data/skills.js, tags missing from it are dropped (with
+  // a console warning) and the rest are sorted in catalogue order.
+  const SKILL_CATEGORIES = window.SKILL_CATEGORIES || [];
+  const SKILL_INDEX = new Map(); // skill name -> { category, order }
+  SKILL_CATEGORIES.forEach((cat, ci) =>
+    cat.skills.forEach((skill, si) => SKILL_INDEX.set(skill, { category: cat, order: ci * 1000 + si })));
+  if (SKILL_INDEX.size) {
+    PROJECTS.forEach(p => {
+      const tags = p.tags || [];
+      const unknown = tags.filter(t => !SKILL_INDEX.has(t));
+      if (unknown.length) {
+        console.warn(`[skills] Project "${p.slug}" uses tags that are not in data/skills.js: ${unknown.join(', ')}`);
+      }
+      p.tags = [...new Set(tags.filter(t => SKILL_INDEX.has(t)))]
+        .sort((a, b) => SKILL_INDEX.get(a).order - SKILL_INDEX.get(b).order);
+    });
+  }
+  const categoryOf = tag => SKILL_INDEX.get(tag)?.category;
 
   // -------------------------------------------------------------------
   // 1. Shared layout: header, footer, resume modal
@@ -395,11 +416,20 @@
 
   const isWip = s => /progress|develop|v2|wip|ongoing/i.test(s || '');
 
-  function renderCard(p, { showTags = false, order = 0 } = {}) {
+  const CARD_TAG_LIMIT = 6;
+
+  // `highlight` is a predicate: matching tags are shown first and marked.
+  function renderCard(p, { showTags = false, order = 0, highlight = null } = {}) {
     const n = PROJECTS.indexOf(p) + 1;
-    const tags = showTags
-      ? `<div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
-      : '';
+    let tags = '';
+    if (showTags) {
+      const isHit = t => !!highlight && highlight(t);
+      const sorted = [...p.tags.filter(isHit), ...p.tags.filter(t => !isHit(t))];
+      const shown = sorted.slice(0, CARD_TAG_LIMIT);
+      const more = sorted.length - shown.length;
+      tags = `<div class="tags">${shown.map(t => `<span class="tag${isHit(t) ? ' tag-hit' : ''}">${esc(t)}</span>`).join('')}${
+        more > 0 ? `<span class="tag tag-more" title="${esc(sorted.slice(CARD_TAG_LIMIT).join(', '))}">+${more}</span>` : ''}</div>`;
+    }
     return `
       <a class="card" href="${projectUrl(p)}" data-reveal style="--d:${order * 90}ms">
         <div class="silk">
@@ -434,31 +464,124 @@
     if (!grid) return;
     const filters = document.getElementById('filters');
 
-    const allTags = [...new Set(PROJECTS.flatMap(p => p.tags))].sort((a, b) => a.localeCompare(b));
-    let current = new URLSearchParams(location.search).get('tag') || 'All';
-    if (current !== 'All' && !allTags.includes(current)) current = 'All';
+    // How many projects use each skill; only used skills get a button.
+    const counts = new Map();
+    PROJECTS.forEach(p => p.tags.forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+    const groups = SKILL_CATEGORIES
+      .map(cat => ({ cat, skills: cat.skills.filter(s => counts.has(s)) }))
+      .filter(g => g.skills.length);
+    // Without a catalogue, fall back to one panel holding every tag.
+    if (!groups.length && counts.size) {
+      groups.push({
+        cat: { id: 'all', label: 'Skills', icon: 'fa-tags', skills: [] },
+        skills: [...counts.keys()].sort((a, b) => a.localeCompare(b)),
+      });
+    }
+    const groupById = id => groups.find(g => g.cat.id === id);
+    const inCategory = (p, cat) => p.tags.some(t => categoryOf(t) === cat);
+    const catCount = cat => PROJECTS.filter(p => inCategory(p, cat)).length;
 
-    function draw() {
-      filters.innerHTML = ['All', ...allTags]
-        .map(t => `<button class="filter${t === current ? ' active' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`)
-        .join('');
-      const list = current === 'All' ? PROJECTS : PROJECTS.filter(p => p.tags.includes(current));
-      grid.innerHTML = list.map((p, i) => renderCard(p, { showTags: true, order: i % 3 })).join('');
+    // Current filter: one skill (?tag=) or a whole category (?cat=), else all.
+    const params = new URLSearchParams(location.search);
+    let current = { type: 'all' };
+    if (counts.has(params.get('tag'))) current = { type: 'tag', value: params.get('tag') };
+    else if (SKILL_INDEX.size && groupById(params.get('cat'))) current = { type: 'cat', value: params.get('cat') };
+    let openId = null; // category whose panel is open
+
+    const isActive = (type, value) => current.type === type && (type === 'all' || current.value === value);
+    // id of the category the current filter belongs to
+    const activeCatId = () =>
+      current.type === 'cat' ? current.value
+      : current.type === 'tag' ? (categoryOf(current.value)?.id || groups[0]?.cat.id)
+      : null;
+    const badge = n => `<span class="filter-count">${n}</span>`;
+
+    function drawFilters() {
+      const open = groupById(openId);
+      const activeId = activeCatId();
+      filters.innerHTML = `
+        <div class="filter-bar">
+          <button class="filter-tab filter-all${isActive('all') ? ' active' : ''}" type="button" data-type="all"
+                  aria-pressed="${isActive('all')}">All projects ${badge(PROJECTS.length)}</button>
+          ${groups.map(({ cat }) => {
+            const pick = cat.id === activeId ? (current.type === 'tag' ? current.value : 'All') : '';
+            return `
+            <button class="filter-tab${cat.id === openId ? ' open' : ''}${pick ? ' active' : ''}" type="button"
+                    data-open="${esc(cat.id)}" aria-expanded="${cat.id === openId}" aria-controls="filter-panel">
+              <i class="fas ${esc(cat.icon || 'fa-tag')} filter-tab-icon" aria-hidden="true"></i>
+              <span>${esc(cat.label)}</span>
+              ${pick ? `<span class="filter-pick">${esc(pick)}</span>` : ''}
+              <i class="fas fa-chevron-down filter-chevron" aria-hidden="true"></i>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="filter-panel${open ? ' open' : ''}" id="filter-panel" ${open ? '' : 'hidden'}>
+          ${open ? `
+            <div class="filter-chips">
+              ${SKILL_INDEX.size ? `<button class="filter filter-every${isActive('cat', open.cat.id) ? ' active' : ''}" type="button"
+                  data-type="cat" data-value="${esc(open.cat.id)}" aria-pressed="${isActive('cat', open.cat.id)}">
+                  All ${esc(open.cat.label.toLowerCase())} ${badge(catCount(open.cat))}</button>` : ''}
+              ${open.skills.map(s => `<button class="filter${isActive('tag', s) ? ' active' : ''}" type="button"
+                  data-type="tag" data-value="${esc(s)}" aria-pressed="${isActive('tag', s)}">${esc(s)} ${badge(counts.get(s))}</button>`).join('')}
+            </div>` : ''}
+        </div>`;
+    }
+
+    function drawGrid() {
+      let list = PROJECTS;
+      let highlight = null;
+      if (current.type === 'tag') {
+        list = PROJECTS.filter(p => p.tags.includes(current.value));
+        highlight = t => t === current.value;
+      } else if (current.type === 'cat') {
+        const cat = groupById(current.value).cat;
+        list = PROJECTS.filter(p => inCategory(p, cat));
+        highlight = t => categoryOf(t) === cat;
+      }
+      grid.innerHTML = list.map((p, i) => renderCard(p, { showTags: true, order: i % 3, highlight })).join('');
       reveal(grid);
     }
 
+    // the filters are re-rendered, so keyboard focus goes back to a category button
+    const focusTab = id => filters.querySelector(id ? `[data-open="${CSS.escape(id)}"]` : '.filter-all')?.focus();
+    function setOpen(id, focusId) {
+      openId = id;
+      drawFilters();
+      if (focusId !== undefined) focusTab(focusId);
+    }
+
     filters.addEventListener('click', e => {
-      const btn = e.target.closest('.filter');
+      const tab = e.target.closest('button[data-open]');
+      if (tab) {
+        const id = tab.dataset.open;
+        setOpen(openId === id ? null : id, id);
+        return;
+      }
+      const btn = e.target.closest('button[data-type]');
       if (!btn) return;
-      current = btn.dataset.tag;
+      const { type, value } = btn.dataset;
+      // picking the active skill again clears the filter
+      current = type === 'all' || isActive(type, value) ? { type: 'all' } : { type, value };
       const url = new URL(location.href);
-      if (current === 'All') url.searchParams.delete('tag');
-      else url.searchParams.set('tag', current);
+      url.searchParams.delete('tag');
+      url.searchParams.delete('cat');
+      if (current.type !== 'all') url.searchParams.set(current.type, current.value);
       history.replaceState(null, '', url);
-      draw();
+      setOpen(null, openId); // a choice closes the panel
+      drawGrid();
     });
 
-    draw();
+    // close the panel on Escape or a click outside the filters
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && openId) setOpen(null, openId);
+    });
+    document.addEventListener('click', e => {
+      // composedPath() is fixed at dispatch, so it still holds a re-rendered button
+      if (openId && !e.composedPath().includes(filters)) setOpen(null);
+    });
+
+    drawFilters();
+    drawGrid();
   }
 
   // -------------------------------------------------------------------
@@ -515,6 +638,19 @@
           </button>`).join('')}</div>`
       : '';
 
+    // Tech stack grouped by skill category (flat list without a catalogue)
+    const tagLink = t => `<a class="tag" href="projects.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`;
+    const stackGroups = SKILL_CATEGORIES
+      .map(cat => ({ cat, tags: p.tags.filter(t => categoryOf(t) === cat) }))
+      .filter(g => g.tags.length);
+    const stack = stackGroups.length
+      ? `<dl class="stack">${stackGroups.map(({ cat, tags }) => `
+          <div class="stack-group">
+            <dt><a href="projects.html?cat=${encodeURIComponent(cat.id)}"><i class="fas ${esc(cat.icon || 'fa-tag')}" aria-hidden="true"></i>${esc(cat.label)}</a></dt>
+            <dd class="tags">${tags.map(tagLink).join('')}</dd>
+          </div>`).join('')}</dl>`
+      : `<div class="tags">${p.tags.map(tagLink).join('')}</div>`;
+
     root.innerHTML = `
       <p class="breadcrumb"><a href="projects.html">Projects</a> / ${esc(p.title)}</p>
 
@@ -543,7 +679,7 @@
         <aside>
           <div class="aside-card">
             <h3>Tech stack</h3>
-            <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+            ${stack}
             ${p.github ? `<a class="btn" href="${esc(p.github)}" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>` : ''}
           </div>
         </aside>

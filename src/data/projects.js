@@ -1,5 +1,6 @@
 // =====================================================================
 // Project data, shared by index.html, projects.html and project.html.
+// `tags` may only use skills listed in data/skills.js (exact spelling).
 // To add a project: copy one object, give it a unique `slug`, fill the fields.
 // Then add its page to sitemap.xml so Google finds it.
 // Fields marked "TODO" are placeholders to replace with your own text.
@@ -10,7 +11,7 @@ window.PROJECTS = [
     title: 'Ball Balancing Robot',
     summary: 'A robot that balances a ball on its head using a PID or LQR control loop.',
     image: 'images/work_in_progress.webp',
-    tags: ['Kalman Filter', 'Modeling design', 'Control Systems', 'LQR', 'PID', 'Fusion 360'],
+    tags: ['Python', 'Raspberry Pi', 'Fusion 360', 'Mechanical design', '3D printing', 'Control systems', 'PID', 'LQR', 'Kalman filter', 'Kinematics', 'Computer vision'],
     status: 'V1 completed, V2 in progress',
     github: 'https://github.com/robinmoon2/ball-balancing-robot',
     featured: true,
@@ -28,8 +29,8 @@ window.PROJECTS = [
     slug: 'Mobile-robot-industry',
     title: 'Mobile Robot for Industrial Applications',
     summary: 'Course project: A mobile robot with arm manipulator to simulate mobile operations in industrial applications',
-    image: 'images/work_in_progress.webp',
-    tags: ['Kinematics', 'Computer Vision', 'Path Planning', 'Manipulation', 'Python'],
+    image: 'images/industrial_mobile_robot/adeept_robot_wide.webp',
+    tags: ['Python', 'Raspberry Pi', 'IMU', 'PID', 'Kinematics', 'Path planning', 'Manipulation', 'Computer vision'],
     status: 'Finished',
     github: 'https://github.com/robinmoon2/mechatronics_project/tree/aruco_gps',
     featured: true,
@@ -41,14 +42,14 @@ window.PROJECTS = [
       'Path planning and control loop implemented with IMU and odometry feedback',
     ],
     learned: 'I learned about Kinematic optimisation, visual servoing, path planning and control systems using odometry and IMU feedback.',
-    gallery: [],
+    gallery: ['images/industrial_mobile_robot/adeept_robot.jpg','images/industrial_mobile_robot/robot_architecture.png','images/industrial_mobile_robot/stack_aruco.png','images/industrial_mobile_robot/aruco_vision.png'],
   },
   {
     slug: 'self-balancing-robot',
     title: 'Self-Balancing Robot',
     summary: 'A two-wheeled robot that keeps itself upright using a PID control loop.',
-    image: 'images/work_in_progress.webp',
-    tags: ['C++', 'KiCad', 'Fusion 360', 'PID', 'Control Systems'],
+    image: 'images/self-balancing-robot/robot_2.png',
+    tags: ['C++', 'Fusion 360', 'KiCad', 'PCB design', 'IMU', 'Control systems', 'PID'],
     status: 'Completed',
     github: 'https://github.com/robinmoon2/Self-balancing-bot',
     featured: true,
@@ -63,14 +64,14 @@ window.PROJECTS = [
     ],
     learned:
       'TODO: What did you learn? E.g. tuning PID gains, sensor fusion with an IMU, power management.',
-    gallery: [],
+    gallery: ["images/self-balancing-robot/robot.jpg", "images/self-balancing-robot/PCB.jpg"],
   },
   {
     slug: 'split-keyboard',
     title: 'Split Keyboard',
     summary: 'A custom split ergonomic keyboard: PCB, case and ZMK firmware designed from scratch.',
     image: 'images/work_in_progress.webp',
-    tags: ['ZMK', 'Ergogen', 'KiCad', 'Hardware'],
+    tags: ['ZMK', 'Ergogen', 'KiCad', 'PCB design', 'Firmware'],
     status: 'In progress',
     github: 'https://github.com/robinmoon2/zmk-config-hood',
     featured: true,
@@ -89,7 +90,7 @@ window.PROJECTS = [
     title: 'IoT Network',
     summary: 'A network of microcontrollers communicating over LoRa, with an ESP web server.',
     image: 'images/iot-project/heltec.webp',
-    tags: ['C++', 'PlatformIO', 'LoRa', 'ESP32', 'Real-time Systems'],
+    tags: ['C++', 'PlatformIO', 'ESP32', 'LoRa', 'Firmware', 'Real-time systems'],
     status: 'Finished',
     github: 'https://github.com/robinmoon2/IoT-project/tree/main',
     featured: true,
@@ -108,7 +109,7 @@ window.PROJECTS = [
     title: 'Adaptable Speed Control System',
     summary: 'Simulation of a system that calculate speed of the car and adapt according to front obstacles and limit speed.',
     image: 'images/work_in_progress.webp', // TODO: add a real picture
-    tags: ['Matlab', 'Simulink', 'Control Systems', 'Simscape', 'System modeling'],
+    tags: ['MATLAB', 'Simulink', 'Simscape', 'Control systems', 'System modelling'],
     status: 'Finished',
     github: '', // no public repository
     featured: true,

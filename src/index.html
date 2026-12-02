@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Robin L'hyver – Robotics &amp; Mechatronics</title>
-  <meta name="description" content="Robin L'hyver – engineering student and passionate maker building robots: control, embedded systems, PCB and mechanical design." />
+  <meta name="description" content="Robin L'hyver – 5th-year mechatronics student (ESILV × MCI double degree) looking for an end-of-studies internship in control, robotics and mechatronics." />
   <meta name="theme-color" content="#faf7f2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Robin L'hyver" />
   <meta property="og:title" content="Robin L'hyver – Robotics &amp; Mechatronics" />
-  <meta property="og:description" content="Robin L'hyver – engineering student and passionate maker building robots: control, embedded systems, PCB and mechanical design." />
+  <meta property="og:description" content="Robin L'hyver – 5th-year mechatronics student (ESILV × MCI double degree) looking for an end-of-studies internship in control, robotics and mechatronics." />
   <meta property="og:url" content="https://robinmoon2.github.io/portfolio/" />
   <meta property="og:image" content="https://robinmoon2.github.io/portfolio/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -46,42 +46,34 @@
   <header id="site-header"></header>
 
   <main>
-    <!-- Hero: the robot explores the page, the text blocks are its obstacles -->
+    <!-- Hero: who I am and what I'm looking for, first. The robot explores the page,
+         the text blocks and the photo are its obstacles. -->
     <section class="hero" aria-label="Introduction">
       <canvas id="robot-canvas" aria-hidden="true"></canvas>
 
       <div class="container hero-copy">
-        <p class="kicker" data-obstacle><span class="led"></span> Robotics · Mechatronics · Control </p>
-        <h1 data-obstacle>Robin<br /><span class="accent">L'hyver</span></h1>
-        <p class="lead" data-obstacle>I design and control dynamic systems, <strong>from the model to the hardware</strong>.</p>
+        <p class="kicker" data-obstacle><span class="led led-blink"></span> Robotics · Mecatronics · Control</p>
+        <h1 data-obstacle>Robin<br /><span class="accent">L'hyver</span><span class="dd-badge" title="Double degree">DD</span></h1>
+        <p class="hero-sub" data-obstacle>Mechatronics engineering · <strong>Double degree</strong>
+          <a class="entity" href="https://www.esilv.fr/en/" target="_blank" rel="noopener">ESILV</a> ×
+          <a class="entity" href="https://www.mci.edu/en/study/master/mechatronics-smart-technologies" target="_blank" rel="noopener">MCI</a></p>
+        <p class="lead" data-obstacle>Looking for an <strong>end-of-studies internship</strong>
+          in <strong>control, robotics and mechatronics</strong>, from <strong>September 2027</strong>.</p>
         <div class="hero-actions">
-          <a class="btn" href="projects.html" data-obstacle>View projects <span class="arrow">→</span></a>
-          <a class="btn-ghost" href="about.html" data-obstacle><i class="fas fa-user"></i> Know me</a>
-          <button class="btn-ghost" data-cv data-obstacle><i class="fas fa-file-lines"></i> Resume</button>
+          <button class="btn" data-cv data-obstacle><i class="fas fa-file-lines"></i> Resume</button>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/robin-lhyver/" target="_blank" rel="noopener" data-obstacle><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+          <a class="btn-ghost" href="https://github.com/robinmoon2" target="_blank" rel="noopener" data-obstacle><i class="fab fa-github"></i> GitHub</a>
+          <a class="btn-ghost" href="mailto:robinlhyver@protonmail.com" data-obstacle><i class="fas fa-envelope"></i> Email</a>
         </div>
       </div>
 
-      <aside class="hud" data-obstacle aria-hidden="true">
-        <div class="hud-head">
-          <span><span class="led led-tele led-blink"></span> RB-01</span>
-          <span id="hud-mode">BOOT</span>
-        </div>
-        <dl class="hud-body">
-          <dt>POSE</dt><dd id="hud-pose">—</dd>
-          <dt>HEADING</dt><dd id="hud-th">—</dd>
-          <dt class="hide-md">VEL</dt><dd class="hide-md" id="hud-vel">—</dd>
-          <dt>WHEEL L</dt><dd id="hud-wl">—</dd>
-          <dt>WHEEL R</dt><dd id="hud-wr">—</dd>
-          <dt>MOTORS</dt>
-          <dd class="bars">
-            <span class="bar"><i id="hud-bar-l"></i></span>
-            <span class="bar"><i id="hud-bar-r"></i></span>
-          </dd>
-          <dt>HDG ERR</dt><dd id="hud-err">—</dd>
-          <dt>ARUCO</dt><dd class="tele" id="hud-aruco">—</dd>
-          <dt class="hide-md">LORA</dt><dd class="hide-md" id="hud-rssi">—</dd>
-        </dl>
-      </aside>
+      <figure class="hero-photo" data-obstacle>
+        <img src="images/photo_CV.webp" alt="Robin L'hyver" width="1200" height="800" fetchpriority="high" />
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+      </figure>
 
       <p class="hero-hint" aria-hidden="true">
         <span class="hint-mouse"><b>MOVE</b> → FOLLOW &nbsp;·&nbsp; <b>CLICK</b> → SET GOAL</span>
@@ -89,146 +81,36 @@
       </p>
     </section>
 
-    <!-- About + contact -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2><span class="idx">01 / OPERATOR</span>About me</h2>
-        </div>
-        <div class="about me">
-          <div class="panel" data-reveal>
-            <div class="about-id">
-              <div class="photo-ring"><img src="images/photo_CV.webp" alt="Robin L'hyver" width="1200" height="800" /></div>
-              <div>
-                <h3>Robin L'hyver</h3>
-                <p>Engineering student · Maker at the <a class="entity" href="https://www.esilv.fr/ingenieur/fablab/" target="_blank" rel="noopener">DeVinci Fablab</a></p>
-              </div>
-            </div>
-            <p class="about-text"><strong>Mechatronics student</strong> (<a class="entity" href="https://www.esilv.fr/en/" target="_blank" rel="noopener">ESILV</a> × <a class="entity" href="https://www.mci.edu/en/study/master/mechatronics-smart-technologies" target="_blank" rel="noopener">MCI</a> double degree), looking for an
-              <strong>end-of-studies internship</strong> in robotics and control.</p>
-            <a class="more-link" href="about.html">More about me <span class="arrow">→</span></a>
-          </div>
-
-          <div class="panel contact-panel" id="contact" data-reveal style="--d:120ms">
-            <p class="contact-title"><span class="led led-blink"></span> OPEN CHANNEL</p>
-            <p class="contact-sub">An <strong>internship</strong>, a project or just robots? Reach out.</p>
-            <div class="contact-links">
-              <a class="contact-link" href="mailto:robinlhyver@protonmail.com"><i class="fas fa-envelope"></i> Email</a>
-              <a class="contact-link" href="https://www.linkedin.com/in/robin-lhyver/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-              <a class="contact-link" href="https://github.com/robinmoon2" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-              <button class="contact-link" data-cv><i class="fas fa-file-lines"></i> Resume</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured builds as PCB modules -->
+    <!-- Featured builds as PCB modules, then the link to every project -->
     <section class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2><span class="idx">02 / BUILDS</span>Featured projects</h2>
-          <a href="projects.html">All projects →</a>
+          <h2><span class="idx">01 / BUILDS</span>Featured projects</h2>
         </div>
         <div class="board">
           <div id="featured-grid" class="grid"></div>
         </div>
+        <p class="section-end" data-reveal>
+          <a class="btn" href="projects.html">View all projects <span class="arrow">→</span></a>
+        </p>
       </div>
     </section>
 
-    <!-- Skills as component datasheets -->
-    <section class="section" id="skills">
+    <!-- Contact: the last thing on the page (the nav "Contact" link lands here) -->
+    <section class="section section-contact">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2><span class="idx">03 / STACK</span>Skills</h2>
+        <div class="panel contact-panel contact-end" id="contact" data-reveal>
+          <div>
+            <p class="contact-title"><span class="led led-blink"></span> OPEN CHANNEL</p>
+            <p class="contact-sub">An <strong>internship</strong>, a project or just robots? <strong>Reach out!</strong></p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:robinlhyver@protonmail.com"><i class="fas fa-envelope"></i> Email</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/robin-lhyver/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+            <a class="contact-link" href="https://github.com/robinmoon2" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+            <button class="contact-link" data-cv><i class="fas fa-file-lines"></i> Resume</button>
+          </div>
         </div>
-        <div class="skills">
-          <!-- Mechatronics split: body (mechanics) · nervous system (electronics) · brain (robotics & software). Max 5 skills each. -->
-          <article class="skill" data-reveal style="--d:0ms">
-            <header class="skill-head">
-              <span class="skill-icon"><i class="fas fa-gears"></i></span>
-              <span class="skill-ref">SKL-01</span>
-            </header>
-            <h3>Mechanical design</h3>
-            <p class="skill-sub">The body: parts modelled in CAD, then printed and assembled.</p>
-            <div class="tags">
-              <span class="tag">Fusion 360</span>
-              <span class="tag">SOLIDWORKS</span>
-              <span class="tag">3D printing</span>
-              <span class="tag">Kinematics</span>
-              <span class="tag">Rapid prototyping</span>
-            </div>
-            <span class="skill-pins" aria-hidden="true"></span>
-          </article>
-          <article class="skill" data-reveal style="--d:90ms">
-            <header class="skill-head">
-              <span class="skill-icon"><i class="fas fa-microchip"></i></span>
-              <span class="skill-ref">SKL-02</span>
-            </header>
-            <h3>Electronics &amp; Embedded</h3>
-            <p class="skill-sub">The nervous system: boards, microcontrollers and their firmware.</p>
-            <div class="tags">
-              <span class="tag">C / C++</span>
-              <span class="tag">ESP32</span>
-              <span class="tag">STM32</span>
-              <span class="tag">PCB design (KiCad)</span>
-              <span class="tag">LoRa</span>
-            </div>
-            <span class="skill-pins" aria-hidden="true"></span>
-          </article>
-          <article class="skill" data-reveal style="--d:180ms">
-            <header class="skill-head">
-              <span class="skill-icon"><i class="fas fa-robot"></i></span>
-              <span class="skill-ref">SKL-03</span>
-            </header>
-            <h3>Robotics &amp; Software</h3>
-            <p class="skill-sub">The brain: perception, control and the software around it.</p>
-            <div class="tags">
-              <span class="tag">ROS 2</span>
-              <span class="tag">Feedback control</span>
-              <span class="tag">OpenCV</span>
-              <span class="tag">Python</span>
-              <span class="tag">Docker</span>
-            </div>
-            <span class="skill-pins" aria-hidden="true"></span>
-          </article>
-        </div>
-
-        <!-- Soft skills from the CV (Determination, Autonomy, Curiosity, Leadership), each with a proof -->
-        <div class="soft-head" data-reveal>
-          <h3>Soft skills</h3>
-          <span>// HUMAN INTERFACE</span>
-        </div>
-        <ul class="soft">
-          <li class="soft-item" data-reveal style="--d:0ms">
-            <span class="soft-icon"><i class="fas fa-bullseye"></i></span>
-            <div>
-              <h4>Determination</h4>
-              <p>Keeps iterating on the <a class="entity" href="project.html?id=ball-balancing-robot">ball-balancing robot</a>, <strong>from PID to LQR</strong>.</p>
-            </div>
-          </li>
-          <li class="soft-item" data-reveal style="--d:80ms">
-            <span class="soft-icon"><i class="fas fa-compass"></i></span>
-            <div>
-              <h4>Autonomy</h4>
-              <p>Built an <strong>embedded mission orchestrator</strong> as an intern at <a class="entity" href="https://www.neode-systems.com/en/" target="_blank" rel="noopener">Neode Systems</a>; runs personal projects <strong>end to end</strong>.</p>
-            </div>
-          </li>
-          <li class="soft-item" data-reveal style="--d:160ms">
-            <span class="soft-icon"><i class="fas fa-magnifying-glass"></i></span>
-            <div>
-              <h4>Curiosity</h4>
-              <p><strong>Exchange semester</strong> at <a class="entity" href="https://www.hanyang.ac.kr/web/eng" target="_blank" rel="noopener">Hanyang University</a>, South Korea: from 3D vision to Kalman filters.</p>
-            </div>
-          </li>
-          <li class="soft-item" data-reveal style="--d:240ms">
-            <span class="soft-icon"><i class="fas fa-people-group"></i></span>
-            <div>
-              <h4>Leadership</h4>
-              <p><strong>President</strong> of the <a class="entity" href="https://www.esilv.fr/ingenieur/fablab/" target="_blank" rel="noopener">DeVinci Fablab</a>: a board of 15 and <strong>150+ makers</strong>.</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
   </main>

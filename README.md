@@ -17,6 +17,7 @@ Here is the [demo](https://robinmoon2.github.io/portfolio/)
 │   ├── project.html
 │   ├── css/style.css        # Styles
 │   ├── js/                  # Scripts (script.js, widgets.js, mobile-robot.js)
+│   ├── data/skills.js       # Skills catalogue (the only tags projects may use)
 │   ├── data/projects.js     # Project content
 │   ├── images/              # Images
 │   └── assets/CV.pdf        # Resume (FR) + CV_english.pdf (EN)
